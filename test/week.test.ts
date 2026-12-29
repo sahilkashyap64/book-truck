@@ -67,5 +67,6 @@ it("writes a message that reads well in a chat", () => {
   const now = at("2026-12-29", 600), site = "https://booktruck.test";
   expect(chatMessage(stop("2026-12-29", 660, 1140, { map: "https://maps.app.goo.gl/AbC123" }), now, site))
     .toBe("*Booktruck at India Gate*\nNew Delhi\nToday, 29 Dec, 11am to 7pm\n\nDirections: https://maps.app.goo.gl/AbC123\nThe full week: https://booktruck.test/");
+  expect(chatMessage(stop("2026-12-29", 660, 1140, { sample: true }), now, site)).toContain("*Example: Booktruck at India Gate*");
   expect(chatMessage(rest("2026-12-28"), now, site)).toContain("No Booktruck stop on Monday, 28 Dec");
 });

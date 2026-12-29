@@ -41,7 +41,7 @@ export async function drawPoster(canvas: HTMLCanvasElement, stop: Stop, date: st
   for (const ty of [base - 74, base - 54]) c.fillRect(x + 36, ty, spine - 72, 6);
 
   const left = x + spine + 48, max = w - spine - 92;
-  c.font = anek(50); c.fillText(date === dayKey(Date.now()) ? `Today, ${shortDate(date)}` : `${weekday(date)}, ${shortDate(date)}`, left, y + 112);
+  c.font = anek(50); c.fillText((stop.sample ? "Example: " : "") + (date === dayKey(Date.now()) ? `Today, ${shortDate(date)}` : `${weekday(date)}, ${shortDate(date)}`), left, y + 112);
   const open = isOpenDay(stop);
   const title = fit(c, open ? stop.place : date === dayKey(Date.now()) ? "No stop today" : "No stop", rozha, 168, max, 3);
   let ty = y + 260 + title.px * 0.5;

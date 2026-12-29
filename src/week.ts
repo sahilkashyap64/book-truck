@@ -80,5 +80,5 @@ export const announcement = (s: OpenStop, now: number) =>
 
 /** A message to paste or send in WhatsApp, where *stars* make bold text. */
 export const chatMessage = (s: Stop, now: number, site: string) => isOpenDay(s)
-  ? `*Booktruck at ${s.place}*\n${s.area}\n${s.date === dayKey(now) ? "Today" : weekday(s.date)}, ${shortDate(s.date)}, ${hours(s)}\n\nDirections: ${directions(s)}\nThe full week: ${site}/`
+  ? `*${s.sample ? "Example: " : ""}Booktruck at ${s.place}*\n${s.area}\n${s.date === dayKey(now) ? "Today" : weekday(s.date)}, ${shortDate(s.date)}, ${hours(s)}\n\nDirections: ${directions(s)}\nThe full week: ${site}/`
   : `*No Booktruck stop on ${weekday(s.date)}, ${shortDate(s.date)}*\nSee the rest of the week: ${site}/`;

@@ -167,8 +167,8 @@ async function preview() {
   const s = status(stops, Date.now());
   shown = find(date) ?? (s.kind === "none" ? undefined : s.stop);
   const has = !!shown;
-  canvas.hidden = !has; $(".acts").hidden = !has || !!shown?.sample;
-  $(".post-note").textContent = !shown ? "Publish a day and its poster appears here." : shown.sample ? "This is an example. Publish a real stop and you can share its poster." : shown.date === date ? `Ready for ${weekday(date)}. Fits WhatsApp Status and Instagram Stories.` : `${weekday(date)} isn’t published, so this shows ${weekday(shown.date)}.`;
+  canvas.hidden = !has; $(".acts").hidden = !has;
+  $(".post-note").textContent = !shown ? "Publish a day and its poster appears here." : shown.sample ? "This poster is marked as an example. Publish the stop to make it real." : shown.date === date ? `Ready for ${weekday(date)}. Fits WhatsApp Status and Instagram Stories.` : `${weekday(date)} isn’t published, so this shows ${weekday(shown.date)}.`;
   if (shown) await drawPoster(canvas, shown, shown.date, location.host);
 }
 const file = () => posterFile(canvas, shown!.date);

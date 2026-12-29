@@ -22,7 +22,7 @@ h1{font-size:clamp(44px,5.6vw,86px);max-width:15ch}
 .in-cover{height:100%;min-width:350px;padding:30px 32px;display:flex;flex-direction:column;opacity:0;overflow-y:auto}
 .sel .in-cover{opacity:1;transition:opacity .35s .25s}
 .st{font-weight:700;font-size:19px}.cover h2{font-size:clamp(44px,5vw,80px);margin:auto 0 10px;overflow-wrap:anywhere}.cover h2.long{font-size:clamp(36px,3.6vw,56px)}
-.c{font-size:24px;font-weight:600;line-height:1.25}.h{font:700 32px/1 "Khand",sans-serif;margin-top:12px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 auto}
+.c{font-size:24px;font-weight:600;line-height:1.25}.h{font:700 32px/1 "Khand",sans-serif;margin-top:12px}.eg{font-weight:600;margin-top:12px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 auto}
 .cover{--focus:currentColor}
 .plank{height:62px;flex:none;background:var(--navy);position:relative;margin:0 -40px;overflow:hidden}
 .van{position:absolute;left:0;top:4px;width:84px;margin-left:-42px;color:var(--lime);--glass:var(--navy);--rim:var(--navy);transition:transform 1s cubic-bezier(.22,1,.36,1)}
