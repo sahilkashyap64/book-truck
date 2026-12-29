@@ -63,6 +63,11 @@ function cover(date: string, stop: Stop | undefined, state: string) {
       h("p", { class: "c" }, stop ? "The truck isn’t out this day." : "This day hasn’t been announced yet."),
       h("div", { class: "btns" }, h("a", { class: "btn", href: "#invite" }, "Invite the truck")));
   }
+  if (stop.sample) {
+    return h("div", { class: "in-cover" }, day, h("h2", { class: stop.place.length > 16 ? "long" : "" }, stop.place),
+      h("p", { class: "c" }, stop.area), h("p", { class: "h" }, hours(stop)),
+      h("p", { class: "c" }, "This only shows how a stop will look. The truck won’t be here."));
+  }
   return h("div", { class: "in-cover" }, day, h("h2", { class: stop.place.length > 16 ? "long" : "" }, stop.place),
     h("p", { class: "c" }, stop.area, ...(stop.kind ? [h("br"), stop.kind] : [])), h("p", { class: "h" }, hours(stop)),
     h("div", { class: "btns" }, h("a", { class: "btn", href: directions(stop), ...outside }, "Get directions"),
@@ -89,7 +94,8 @@ function draw() {
     for (const [k, v] of Object.entries({ bg: look.bg, fg: look.fg, h: `${look.h}%`, w: look.w, mw: `${look.mw}%`, size: `${look.size}px` })) book.style.setProperty(`--${k}`, String(v));
     return book;
   }));
-  $(".sample").hidden = !all.some((s) => s.sample && dates.includes(s.date));
+  const next = status(all, now);
+  $(".sample").hidden = next.kind === "none" || !next.stop.sample;
   $(".failed").hidden = true;
   pick(picked);
   fit();
@@ -107,7 +113,7 @@ function pick(date: string) {
   park();
   // Ready before the tap: phones only open the share sheet straight after one.
   const stop = find(date);
-  if (toApps && isOpenDay(stop)) poster(stop).catch(() => {});
+  if (toApps && isOpenDay(stop) && !stop.sample) poster(stop).catch(() => {});
 }
 /** The book widths animate, so measure where the open book will settle. */
 function park() {

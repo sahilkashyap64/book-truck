@@ -16,10 +16,10 @@
 <div class="desk" hidden>
 <section class="edit"><h1>Where will you be?</h1>
 <div class="days" role="group" aria-label="Choose a day"></div>
-<form id="stop" novalidate><h2 id="day"></h2>
+<form id="stop" novalidate><div><h2 id="day"></h2><p class="hint" id="example" hidden>This is an example. Change it and publish to make it real, or clear this day.</p></div>
 <fieldset><legend class="sr">Is the truck out?</legend><div class="types"><label><input type="radio" name="out" value="yes" checked><span>The truck is out</span></label><label><input type="radio" name="out" value="no"><span>No stop this day</span></label></div></fieldset>
 <div class="out">
-<div class="saved"><p class="f">Places you’ve been</p><div class="spots"></div></div>
+<div class="saved"><p class="f">Saved places</p><div class="spots"></div><button class="plain" type="button" id="forget" hidden></button></div>
 <div><label class="f" for="place">Place</label><input class="in" id="place" name="place" maxlength="40" placeholder="India Gate" autocomplete="off" aria-describedby="place-error"><p class="err" id="place-error"></p></div>
 <div><label class="f" for="area">Area</label><input class="in" id="area" name="area" maxlength="40" placeholder="New Delhi" autocomplete="off" aria-describedby="area-error"><p class="err" id="area-error"></p></div>
 <div class="two"><div><label class="f" for="from">Opens</label><input class="in" id="from" name="from" type="time" step="900" aria-describedby="from-error"><p class="err" id="from-error"></p></div><div><label class="f" for="to">Closes</label><input class="in" id="to" name="to" type="time" step="900" aria-describedby="to-error"><p class="err" id="to-error"></p></div></div>

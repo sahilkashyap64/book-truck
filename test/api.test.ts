@@ -48,6 +48,16 @@ it("saves a Google Maps link with the stop and the spot, and refuses other links
   expect(await (await owner("PUT", `/api/stops/${today}`, { ...stop, map: "https://example.com/maps/x" })).json()).toMatchObject({ field: "map" });
 });
 
+it("hides example stops from visitors once something real is announced, but keeps them for the owner", async () => {
+  await env.DB.prepare("INSERT INTO stops (date, place, area, from_min, to_min, sample) VALUES (?, 'Example', 'Noida', 600, 700, 1)").bind(addDays(today, 2)).run();
+  expect(await (await call("GET", "/api/stops")).json()).toMatchObject({ stops: [{ place: "Example", sample: true }] });
+  await owner("PUT", `/api/stops/${addDays(today, 1)}`, stop);
+  expect((await (await call("GET", "/api/stops")).json<{ stops: unknown[] }>()).stops).toHaveLength(1);
+  expect((await (await owner("GET", "/api/owner")).json<{ stops: unknown[] }>()).stops).toHaveLength(2);
+  await owner("PUT", `/api/stops/${addDays(today, 2)}`, stop);
+  expect(await (await call("GET", "/api/stops")).json()).toMatchObject({ stops: [{ sample: false }, { sample: false }] });
+});
+
 it("names the field that needs fixing", async () => {
   expect(await (await owner("PUT", `/api/stops/${today}`, { ...stop, to: 600 })).json()).toMatchObject({ field: "to" });
   expect(await (await owner("PUT", `/api/stops/${today}`, { ...stop, place: " " })).json()).toMatchObject({ field: "place" });

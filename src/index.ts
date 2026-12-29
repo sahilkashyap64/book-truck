@@ -18,6 +18,12 @@ async function stops(): Promise<Stop[]> {
   return results.map(({ from_min, to_min, rest, sample, ...r }) => ({ ...r, rest: !!rest, sample: !!sample, from: from_min, to: to_min }));
 }
 
+/** What visitors see. Example stops step aside as soon as the owner has announced something real. */
+async function publicStops(): Promise<Stop[]> {
+  const all = await stops(), today = dayKey(Date.now());
+  return all.some((s) => !s.sample && s.date >= today) ? all.filter((s) => !s.sample) : all;
+}
+
 /** Compares digests, so neither length nor content leaks through timing. */
 async function isOwner(request: Request): Promise<boolean> {
   const given = request.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
@@ -85,7 +91,7 @@ async function invite(request: Request) {
 
 async function api(request: Request, path: string): Promise<Response> {
   const { method } = request, ip = request.headers.get("cf-connecting-ip") ?? "local";
-  if (path === "/api/stops" && method === "GET") return json({ stops: await stops() });
+  if (path === "/api/stops" && method === "GET") return json({ stops: await publicStops() });
   if (path === "/api/invites" && method === "POST") {
     if (!(await env.LIMIT.limit({ key: `invite:${ip}` })).success) return json({ error: "Too many tries. Wait a minute and send it again." }, 429);
     await invite(request);
@@ -121,7 +127,7 @@ async function api(request: Request, path: string): Promise<Response> {
 async function home(request: Request): Promise<Response> {
   const page = await env.ASSETS.fetch(request);
   if (!page.ok) return page;
-  const list = await stops().catch((e: unknown) => { console.error("stops failed", e); return null; });
+  const list = await publicStops().catch((e: unknown) => { console.error("stops failed", e); return null; });
   const now = Date.now(), s = list ? status(list, now) : null, origin = new URL(request.url).origin;
   const live = s && s.kind !== "none" && !s.stop.sample ? announcement(s.stop, now) : null;
   const set = (name: string, value: string) => ({ element(e: Element) { e.setAttribute(name, value); } });

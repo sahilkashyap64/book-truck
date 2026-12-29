@@ -42,7 +42,7 @@ If you add a file to `migrations/`, find the database ID with `npx cf d1 list`, 
 
 To replace a leaked key, change `OWNER_KEY` in that file (at least 20 characters) and publish again. The old private link then stops working.
 
-Do not load `seed/sample.sql` on the live site.
+`seed/starter.sql` adds three example stops and saved places for a new owner. Visitors stop seeing the examples once a real stop or day off is published. `seed/sample.sql` is only for local use; do not load it on the live site.
 
 ## How it works
 

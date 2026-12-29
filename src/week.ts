@@ -48,6 +48,7 @@ export function label(date: string, stop: Stop | undefined, stops: Stop[], now: 
   const today = dayKey(now), s = status(stops, now);
   if (!stop) return date < today ? "No stop was announced" : "Not announced yet";
   if (!isOpenDay(stop)) return "No stop";
+  if (stop.sample) return "Example stop";
   if (now >= at(date, stop.to)) return date === today ? "Closed for today" : "Been and gone";
   if (s.kind === "open" && s.stop.date === date) return "Open now";
   if (date === today) return `Opens at ${clock(stop.from)}`;

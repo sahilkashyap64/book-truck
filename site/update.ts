@@ -62,7 +62,7 @@ function drawDays() {
   row.replaceChildren(...Array.from({ length: 14 }, (_, i) => addDays(today, i)).map((d) => {
     const s = find(d), look = lookFor(d);
     const b = h("button", { type: "button", class: s ? "" : "none", "aria-pressed": d === date ? "true" : "false", onclick: () => switchTo(d) },
-      h("b", {}, d === today ? "Today" : weekday(d).slice(0, 3)), h("span", {}, shortDate(d)), h("span", { class: "w" }, !s ? "Not set" : isOpenDay(s) ? s.place : "No stop"));
+      h("b", {}, d === today ? "Today" : weekday(d).slice(0, 3)), h("span", {}, shortDate(d)), h("span", { class: "w" }, !s ? "Not set" : !isOpenDay(s) ? "No stop" : s.sample ? `Example: ${s.place}` : s.place));
     b.style.setProperty("--bg", look.bg); b.style.setProperty("--fg", look.fg);
     return b;
   }));
@@ -80,7 +80,7 @@ function choose(d: string) {
   date = d;
   const s = find(d), open = isOpenDay(s);
   $("#day").textContent = `${weekday(d)}, ${shortDate(d)}`;
-  $("#clear").hidden = !s;
+  $("#clear").hidden = !s; $("#example").hidden = !s?.sample;
   form.querySelector<HTMLInputElement>(`[name=out][value=${s && !open ? "no" : "yes"}]`)!.checked = true;
   fill(open ? s : null);
   dirty = false; clearErrors(); sync(); drawDays(); drawSpots(); void preview();
@@ -99,7 +99,15 @@ function sync() {
   $("#pin").textContent = link ? "Directions will open your Google Maps link." : pin ? "Exact spot saved. Directions lead right to the truck." : "No exact spot yet, so directions will search for the place name.";
   $("#locate").textContent = pin ? "Reset to where I am now" : "Use where I am now";
 }
+const chosen = () => spots.find((s) => s.place === input("place").value && s.area === input("area").value);
+$("#forget").addEventListener("click", () => {
+  const s = chosen();
+  if (!s || !confirm(`Remove ${s.place} from your saved places? Stops you’ve published stay as they are.`)) return;
+  api("DELETE", `/api/spots/${s.id}`).then(() => { spots = spots.filter((x) => x !== s); drawSpots(); toast(`${s.place} is removed from your saved places.`); }).catch(fail);
+});
 function drawSpots() {
+  const on = chosen();
+  $("#forget").hidden = !on; $("#forget").textContent = on ? `Remove ${on.place} from saved places` : "";
   $(".saved").hidden = !spots.length;
   $(".spots").replaceChildren(...spots.map((s) => h("button", { type: "button", class: "spot", "aria-pressed": String(s.place === input("place").value && s.area === input("area").value), onclick: () => { fill(s); dirty = true; clearErrors(); sync(); drawSpots(); } }, `${s.place}, ${s.area}`)));
 }
@@ -138,7 +146,7 @@ async function save() {
     dirty = false;
     toast(`${weekday(date)} is live on the site.`, ["See poster", () => $(".post").scrollIntoView()]);
     api<{ spots: Spot[] }>("GET", "/api/owner").then((r) => { spots = r.spots; drawSpots(); }).catch(() => {});
-    $("#clear").hidden = false; drawDays(); void preview();
+    $("#clear").hidden = false; $("#example").hidden = true; drawDays(); void preview();
   } catch (x) {
     if (x instanceof Failed && x.field && FIELDS.includes(x.field)) { complain(x.field, x.message); input(x.field).focus(); }
     else if (x instanceof Failed && x.code !== 401) complain("form", x.message); else fail(x);
@@ -159,8 +167,8 @@ async function preview() {
   const s = status(stops, Date.now());
   shown = find(date) ?? (s.kind === "none" ? undefined : s.stop);
   const has = !!shown;
-  canvas.hidden = $(".acts").hidden = !has;
-  $(".post-note").textContent = !shown ? "Publish a day and its poster appears here." : shown.date === date ? `Ready for ${weekday(date)}. Fits WhatsApp Status and Instagram Stories.` : `${weekday(date)} isn’t published, so this shows ${weekday(shown.date)}.`;
+  canvas.hidden = !has; $(".acts").hidden = !has || !!shown?.sample;
+  $(".post-note").textContent = !shown ? "Publish a day and its poster appears here." : shown.sample ? "This is an example. Publish a real stop and you can share its poster." : shown.date === date ? `Ready for ${weekday(date)}. Fits WhatsApp Status and Instagram Stories.` : `${weekday(date)} isn’t published, so this shows ${weekday(shown.date)}.`;
   if (shown) await drawPoster(canvas, shown, shown.date, location.host);
 }
 const file = () => posterFile(canvas, shown!.date);
