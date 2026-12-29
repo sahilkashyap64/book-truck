@@ -4,7 +4,7 @@ import { canShareFiles, chatPoster, download } from "./poster.ts";
 
 const shelf = $("#week"), van = $(".van"), plank = $(".plank");
 let stops: Stop[] | null = JSON.parse($("#stops").textContent || "null") as Stop[] | null;
-let dates: string[] = [], picked = "", drawn = "";
+let dates: string[] = [], picked = "", drawn = "", shut = false;
 van.innerHTML = truckSvg;
 
 const find = (date: string) => stops?.find((s) => s.date === date);
@@ -83,7 +83,7 @@ function draw() {
     const title = h("span", { class: "t" }, h("span", {}, name));
     title.style.fontFamily = look.family; title.style.fontWeight = String(look.weight);
     const book = h("li", { class: "book", "data-date": date },
-      h("button", { class: "spine", type: "button", "aria-label": `${weekday(date)}: ${name || "not announced yet"}`, onclick: () => pick(date) },
+      h("button", { class: "spine", type: "button", "aria-label": `${weekday(date)}: ${name || "not announced yet"}`, onclick: () => { shut = picked === date && !shut; pick(date); } },
         h("b", {}, weekday(date).slice(0, 3)), title, h("i")),
       h("div", { class: "cover" }, cover(date, stop, label(date, stop, all, now))));
     for (const [k, v] of Object.entries({ bg: look.bg, fg: look.fg, h: `${look.h}%`, w: look.w, mw: `${look.mw}%`, size: `${look.size}px` })) book.style.setProperty(`--${k}`, String(v));
@@ -100,7 +100,7 @@ function draw() {
 function pick(date: string) {
   picked = date;
   for (const book of shelf.children as HTMLCollectionOf<HTMLElement>) {
-    const on = book.dataset.date === date;
+    const on = !shut && book.dataset.date === date;
     book.classList.toggle("sel", on);
     book.querySelector(".spine")!.setAttribute("aria-expanded", String(on));
     book.querySelector<HTMLElement>(".cover")!.inert = !on;
