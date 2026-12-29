@@ -4,7 +4,7 @@ import { canShareFiles, chatPoster, download } from "./poster.ts";
 
 const shelf = $("#week"), van = $(".van"), plank = $(".plank");
 let stops: Stop[] | null = JSON.parse($("#stops").textContent || "null") as Stop[] | null;
-let dates: string[] = [], picked = "", drawn = "", shut = false;
+let dates: string[] = [], picked = "", drawn = "", shut = false, hinting = true;
 van.innerHTML = truckSvg;
 
 const find = (date: string) => stops?.find((s) => s.date === date);
@@ -83,7 +83,7 @@ function draw() {
     const title = h("span", { class: "t" }, h("span", {}, name));
     title.style.fontFamily = look.family; title.style.fontWeight = String(look.weight);
     const book = h("li", { class: "book", "data-date": date },
-      h("button", { class: "spine", type: "button", "aria-label": `${weekday(date)}: ${name || "not announced yet"}`, onclick: () => { shut = picked === date && !shut; pick(date); } },
+      h("button", { class: "spine", type: "button", "aria-label": `${weekday(date)}: ${name || "not announced yet"}`, onclick: () => { hinting = false; shelf.classList.remove("beckon"); shut = picked === date && !shut; pick(date); } },
         h("b", {}, weekday(date).slice(0, 3)), title, h("i")),
       h("div", { class: "cover" }, cover(date, stop, label(date, stop, all, now))));
     for (const [k, v] of Object.entries({ bg: look.bg, fg: look.fg, h: `${look.h}%`, w: look.w, mw: `${look.mw}%`, size: `${look.size}px` })) book.style.setProperty(`--${k}`, String(v));
@@ -160,6 +160,17 @@ setInterval(() => { if (!document.hidden) void refresh(); }, 300_000);
 setInterval(tick, 1000);
 if (stops) tick(); else void refresh();
 void document.fonts.ready.then(fit);
+
+/* A hint that the books open: they lift in turn and catch the light. Three times at most, and never once a book has been tapped. */
+if (matchMedia("(prefers-reduced-motion:no-preference)").matches) {
+  for (const wait of [1800, 9000, 18000]) {
+    setTimeout(() => {
+      if (!hinting || document.hidden || shelf.getBoundingClientRect().bottom < 120) return;
+      shelf.classList.add("beckon");
+      setTimeout(() => shelf.classList.remove("beckon"), 2200);
+    }, wait);
+  }
+}
 
 /* Invitations */
 const form = $<HTMLFormElement>("form"), sent = $(".sent"), send = form.querySelector("button")!;

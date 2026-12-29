@@ -48,6 +48,10 @@ Books stand upright above 700px and lie in a stack below it. The open book grows
 
 Flat. The only shading is a soft inner curve along each spine.
 
+## Motion
+
+Books slide open and the truck drives to them. Until someone taps a book, the closed ones lift in turn with a foil glint, three times at most. None of this plays for people who ask for reduced motion.
+
 ## Shapes
 
 Book corners 5px, controls 6px, open covers 10px on the outer corner. Fields are filled with a navy rule beneath.

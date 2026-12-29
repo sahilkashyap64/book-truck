@@ -12,6 +12,12 @@ h1{font-size:clamp(44px,5.6vw,86px);max-width:15ch}
 .book.sel{height:100%;flex-grow:4.6}
 .spine{flex:1 0 74px;min-width:0;border:0;background:var(--bg);color:inherit;padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:14px;border-radius:5px 5px 0 0;overflow:hidden;box-shadow:inset 9px 0 12px -8px #0005,inset -9px 0 12px -8px #0004;transition:filter .2s}
 .book.sel .spine{flex:0 0 92px;border-radius:5px 0 0 0}.book:not(.sel) .spine:hover{filter:brightness(1.08)}
+.spine{position:relative}
+.spine::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,#fff0 38%,#fff3c4b3 50%,#fff0 62%) no-repeat 130% 0/300% 100%}
+.beckon .book:not(.sel){animation:pull .9s var(--ease) var(--turn,0s)}.beckon .book:not(.sel) .spine::after{animation:foil 1s ease-out var(--turn,0s)}
+.book:nth-child(2){--turn:.12s}.book:nth-child(3){--turn:.24s}.book:nth-child(4){--turn:.36s}.book:nth-child(5){--turn:.48s}.book:nth-child(6){--turn:.6s}.book:nth-child(7){--turn:.72s}
+@keyframes pull{35%{transform:var(--pull,translateY(-16px))}}
+@keyframes foil{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
 .spine:focus-visible{outline-offset:-6px;outline-color:currentColor}
 .spine b{font:700 26px/1 "Khand",sans-serif}
 .spine .t{writing-mode:vertical-rl;font-size:var(--size);line-height:1;white-space:nowrap;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
@@ -43,7 +49,7 @@ dialog{border:0;padding:0;margin:auto;border-radius:10px;background:#eaf0ff;colo
 @media(max-width:700px){
  .top{padding:12px 16px 0}.top li:not(.keep){display:none}.logo{font-size:30px}
  .hero{height:auto;padding:14px 16px 0}.intro{flex-direction:column;align-items:start;gap:14px;padding-bottom:18px}.next{text-align:left}.next b{font-size:34px}h1{font-size:44px}
- .shelf{flex-direction:column;align-items:center;gap:3px}
+ .shelf{--pull:translateX(10px);flex-direction:column;align-items:center;gap:3px}
  .book,.book.sel{height:auto;flex:none;flex-direction:column;width:var(--mw)}.book.sel{width:100%}.book{transition:width .5s var(--ease)}
  .spine,.book.sel .spine{flex:none;flex-direction:row;padding:0 16px;min-height:56px;gap:14px;border-radius:4px;box-shadow:inset 0 9px 12px -8px #0004,inset 0 -9px 12px -8px #0005}.book.sel .spine{border-radius:4px 4px 0 0}
  .spine .t{writing-mode:horizontal-tb;font-size:25px;justify-content:flex-start;min-width:0;overflow:hidden}.spine .t.wrap{font-size:20px;text-align:left}.spine i{width:12px;height:32px;border:0;border-left:3px solid;border-right:3px solid}.spine b{width:42px;flex:none;text-align:left}
