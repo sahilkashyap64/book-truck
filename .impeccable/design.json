@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T17:20:00Z",
+  "title": "Design System: Booktruck",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "cobalt",
+        "displayName": "Cobalt",
+        "canonical": "#2740d6",
+        "tonalRamp": [
+          "#0c1341",
+          "#152272",
+          "#1e31a3",
+          "#2740d5",
+          "#5669e0",
+          "#8795e9",
+          "#b8c0f2",
+          "#e9ecfb"
+        ]
+      },
+      "navy": {
+        "role": "navy",
+        "displayName": "Navy",
+        "canonical": "#101b6b",
+        "tonalRamp": [
+          "#0a1143",
+          "#121e75",
+          "#192aa8",
+          "#2137db",
+          "#5163e5",
+          "#8390ed",
+          "#b6bef4",
+          "#e9ebfc"
+        ]
+      },
+      "lime": {
+        "role": "lime",
+        "displayName": "Lime",
+        "canonical": "#d9f25f",
+        "tonalRamp": [
+          "#3c4706",
+          "#697d0a",
+          "#97b30f",
+          "#c4e813",
+          "#d3f046",
+          "#e0f47c",
+          "#edf9b2",
+          "#f9fde7"
+        ]
+      },
+      "pink": {
+        "role": "pink",
+        "displayName": "Pink",
+        "canonical": "#ff9ec4",
+        "tonalRamp": [
+          "#4c001e",
+          "#870035",
+          "#c1004c",
+          "#fb0062",
+          "#ff3785",
+          "#ff71a9",
+          "#ffabcc",
+          "#ffe6ef"
+        ]
+      },
+      "red": {
+        "role": "red",
+        "displayName": "Red",
+        "canonical": "#e0361f",
+        "tonalRamp": [
+          "#431009",
+          "#761d10",
+          "#aa2917",
+          "#dd351f",
+          "#e7614f",
+          "#ee8f82",
+          "#f5bdb5",
+          "#fcebe9"
+        ]
+      },
+      "gold": {
+        "role": "gold",
+        "displayName": "Gold",
+        "canonical": "#ffb81c",
+        "tonalRamp": [
+          "#4c3500",
+          "#875d00",
+          "#c18500",
+          "#fbad00",
+          "#ffc037",
+          "#ffd371",
+          "#ffe5ab",
+          "#fff7e6"
+        ]
+      },
+      "teal": {
+        "role": "teal",
+        "displayName": "Teal",
+        "canonical": "#0b7a6d",
+        "tonalRamp": [
+          "#06463f",
+          "#0b7c6e",
+          "#10b19e",
+          "#15e7ce",
+          "#47eedb",
+          "#7df3e5",
+          "#b2f8f0",
+          "#e8fdfa"
+        ]
+      },
+      "sky": {
+        "role": "sky",
+        "displayName": "Sky",
+        "canonical": "#a8dcff",
+        "tonalRamp": [
+          "#002e4c",
+          "#005187",
+          "#0073c1",
+          "#0096fb",
+          "#37aeff",
+          "#71c6ff",
+          "#abddff",
+          "#e6f5ff"
+        ]
+      },
+      "white": {
+        "role": "white",
+        "displayName": "White",
+        "canonical": "#fbfbff",
+        "tonalRamp": [
+          "#00004c",
+          "#000087",
+          "#0000c1",
+          "#0000fb",
+          "#3737ff",
+          "#7171ff",
+          "#ababff",
+          "#e6e6ff"
+        ]
+      },
+      "sheet": {
+        "role": "sheet",
+        "displayName": "Sheet",
+        "canonical": "#eaf0ff",
+        "tonalRamp": [
+          "#00164c",
+          "#002787",
+          "#0037c1",
+          "#0048fb",
+          "#3770ff",
+          "#719aff",
+          "#abc3ff",
+          "#e6edff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Headings and place names."
+      },
+      "time": {
+        "displayName": "Time",
+        "purpose": "Days, hours and countdown."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything people read or fill in."
+      }
+    },
+    "shadows": [
+      {
+        "name": "spine",
+        "value": "inset 9px 0 12px -8px #0005, inset -9px 0 12px -8px #0004",
+        "purpose": "The curve of a book spine."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pull-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "A book opening."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "700px"
+      },
+      {
+        "name": "tablet",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action.",
+      "html": "<button class=\"ds-button-primary\">Get directions</button>",
+      "css": ".ds-button-primary{background:#101b6b;color:#fff;min-height:50px;padding:6px 22px;border:0;border-radius:6px;font:700 18px \"Anek Latin\",sans-serif}.ds-button-primary:hover{background:#1f2e96}.ds-button-primary:active{background:#2740d6;color:#fff}.ds-button-primary:focus-visible{outline:3px solid #2740d6;outline-offset:3px}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The second action.",
+      "html": "<button class=\"ds-button-light\">Get directions</button>",
+      "css": ".ds-button-light{background:#fbfbff;color:#101b6b;min-height:50px;padding:6px 22px;border:0;border-radius:6px;font:700 18px \"Anek Latin\",sans-serif}.ds-button-light:hover{background:#d9f25f}.ds-button-light:active{background:#2740d6;color:#fff}.ds-button-light:focus-visible{outline:3px solid #2740d6;outline-offset:3px}"
+    },
+    {
+      "name": "Book Spine",
+      "kind": "custom",
+      "description": "One day on the shelf.",
+      "html": "<button class=\"ds-spine\">India Gate</button>",
+      "css": ".ds-spine{writing-mode:vertical-rl;height:320px;width:96px;border:0;border-radius:5px 5px 0 0;background:#e0361f;color:#fff;font:400 44px \"Rozha One\",serif;box-shadow:inset 9px 0 12px -8px #0005,inset -9px 0 12px -8px #0004}.ds-spine:hover,.ds-spine:active{filter:brightness(1.08)}.ds-spine:focus-visible{outline:3px solid #2740d6;outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Filled field with a navy rule.",
+      "html": "<input class=\"ds-field\" aria-label=\"Place\">",
+      "css": ".ds-field{min-height:52px;padding:8px 16px;border:0;border-bottom:3px solid #101b6b;border-radius:6px 6px 0 0;background:#fff;color:#101b6b;font:18px \"Anek Latin\",sans-serif}.ds-field:focus-visible{outline:3px solid #2740d6;outline-offset:3px}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "description": "One of a few options.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Office</button>",
+      "css": ".ds-chip{padding:12px 16px;border:0;border-radius:6px;background:#ffc6dd;color:#101b6b;font:600 18px \"Anek Latin\",sans-serif}.ds-chip:hover,.ds-chip:active{background:#ffd9e8}.ds-chip[aria-pressed=true]{background:#101b6b;color:#fff}.ds-chip:focus-visible{outline:3px solid #2740d6;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seven-Book Shelf",
+    "overview": "Each day is a clothbound book. Its spine carries the day and the place; pulling it out opens the cover with hours and directions. The truck is a small drawing that parks under the open book.",
+    "keyCharacteristics": [],
+    "rules": [
+      {
+        "name": "The Same Day, Same Cloth Rule",
+        "body": "A weekday keeps its colour on the shelf, the update page and the poster. Values live in `site/looks.ts`.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do label sample stops on the page.",
+      "Do say plainly when a day has no stop or has not been announced."
+    ],
+    "donts": [
+      "Don't use emoji, small caps labels above headings, or hard offset shadows.",
+      "Don't give a day a different colour in one place only."
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booktruck: follow the book truck across Delhi, Noida and Gurgaon</title>
+<meta name="description" content="Tap a stop on the map to see when Booktruck is near you.">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--land:#a9e2bd;--road:#dff6e4;--park:#5cba7d;--water:#4aa7e0;--ink:#062f2a;--hot:#ff5a1f;--sheet:#f3fcf4;--violet:#5a2fc2}
+body{font:17px/1.5 "Anek Latin",sans-serif;background:var(--land);color:var(--ink);accent-color:var(--violet)}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+h1,h2,h3,.logo{font-stretch:115%;letter-spacing:-.03em;line-height:1.02}
+.map{position:relative;height:max(620px,calc(100svh - 176px));overflow:hidden}
+.map>svg{position:absolute;inset:0 330px 0 0;width:calc(100% - 330px);height:100%;overflow:visible}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;pointer-events:none}.top>*{pointer-events:auto}
+.logo{font-weight:800;font-size:28px;color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:50px;color:var(--ink);--glass:#fff;--rim:var(--land);--b1:var(--hot);--b2:var(--violet)}
+.top ul{display:flex;gap:4px;background:var(--sheet);border-radius:12px;padding:4px}.top li a{display:block;padding:10px 14px;border-radius:9px;color:inherit;text-decoration:none;font-weight:600}.top li a:hover{background:var(--land)}
+h1{position:absolute;z-index:2;left:32px;top:96px;font-size:clamp(44px,5vw,76px);font-weight:800;max-width:8.5ch;pointer-events:none}
+.roads path{fill:none;stroke:var(--road);stroke-linecap:round}.minor path{stroke-width:5;opacity:.75}
+.names text{font-size:15px;font-weight:500;fill:#1e5a4a}.names text{paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}.names .w{stroke:none!important}.names .big{font-size:34px;font-weight:800;font-stretch:120%;fill:var(--ink);letter-spacing:-.02em}.names .w{fill:#fff;font-weight:700;font-size:18px}
+.marks{fill:#12705a}.marks .c{stroke:var(--land);stroke-width:3;fill:none}.marks .f{fill:var(--land)}
+.path{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:2 11;stroke-linecap:round}
+.driven{fill:none;stroke:var(--hot);stroke-width:7;stroke-linecap:round}
+.pin{cursor:pointer;outline:none}.pin circle.hit{fill:transparent}.pin .dot{fill:var(--sheet);stroke:var(--ink);stroke-width:4;transition:fill .25s}
+.pin .d{font-size:16px;font-weight:800;text-anchor:middle;fill:var(--ink)}.pin .n{font-size:19px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:6px;stroke-linejoin:round}
+.pin:hover .dot{fill:#ffd9c9}.pin.sel .dot{fill:var(--hot)}.pin.today .dot{stroke-width:7}
+.pin:focus-visible .dot{stroke:var(--violet);stroke-width:9}
+.van svg{color:var(--ink);--glass:#fff;--rim:#fff;--b1:var(--hot);--b2:var(--violet)}
+.card{position:absolute;z-index:2;right:32px;top:96px;width:372px;background:var(--sheet);border-radius:22px;padding:26px;box-shadow:0 18px 40px -14px #062f2a59}
+.status{display:flex;align-items:center;gap:9px;font-weight:700}.status::before{content:"";width:12px;height:12px;border-radius:50%;background:#8a9b94}
+[data-kind=open] .status::before{background:#13934a}[data-kind=soon] .status::before{background:#e08a00}
+.card h2{font-size:46px;font-weight:800;margin:14px 0 4px}.card .city{font-size:20px;font-weight:600}
+.card dl{margin:18px 0 20px;display:grid;gap:10px}.card dl div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #b9dcc4;padding-bottom:9px}.card dt{color:#35655a}.card dd{font-weight:700;text-align:right}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 22px;border:0;border-radius:14px;background:var(--hot);color:#250a00;font-weight:800;font-size:18px;text-decoration:none;transition:background .2s}.btn:hover{background:#ff7947}
+.btn.alt{background:#cdeed6;color:var(--ink);margin-top:8px}.btn.alt:hover{background:#b6e4c3}
+.days{display:grid;grid-template-columns:auto repeat(7,1fr);background:var(--ink);color:#d7f3df}
+.days button{border:0;background:none;text-align:left;padding:18px 16px;min-height:96px;line-height:1.25;transition:background .2s}.days button:hover{background:#114a41}
+.days b{display:block;font-size:19px;font-weight:800}.days span{display:block;font-size:16px}
+.days [aria-pressed=true]{background:var(--hot);color:#250a00}.days .play{background:var(--violet);color:#fff;font-weight:700;padding-inline:26px}.days .play:hover{background:#6d43d6}
+.books,.ask{max-width:1376px;margin:auto;padding:104px 32px}
+.ask h2,.books h2{font-size:clamp(38px,5vw,72px);font-weight:800}
+.books{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.books li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:0 0 30px}.books h3{font-size:30px;font-weight:800;line-height:1.1}.books p{font-size:20px;max-width:46ch}
+.askwrap{background:var(--violet);color:#fff}.ask{display:grid;grid-template-columns:5fr 6fr;gap:72px}.ask .lede{font-size:20px;margin-top:20px;max-width:38ch}
+form{display:grid;gap:18px}legend,label.f{font-weight:700;display:block;margin-bottom:6px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.types label{position:relative;cursor:pointer}.types input{position:absolute;opacity:0;inset:0}.types span{display:block;padding:12px 16px;border-radius:12px;background:#7350d0;font-weight:600}.types span:hover{background:#8058da}.types input:checked+span{background:#fff;color:var(--violet)}.types input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.in{width:100%;min-height:52px;padding:8px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink)}.askwrap :focus-visible{outline-color:#fff}
+.err{color:#ffd3c2;font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .btn{justify-self:start}
+.result{background:var(--ink);padding:22px 24px;border-radius:16px;display:grid;gap:12px}
+footer{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:30px 32px}
+@media(max-width:1000px) and (min-width:701px){.map{height:auto}.map>svg{position:static;width:100%;height:auto;margin-top:80px}h1{font-size:40px}.card{position:relative;inset:auto;width:auto;margin:8px 32px 28px}.days{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+ .top{padding:12px 16px}.top ul{display:none}
+ .map{height:auto;display:flex;flex-direction:column;overflow:visible;padding-top:66px}
+ h1{position:static;padding:0 16px;font-size:42px;max-width:none}
+ .map>svg{position:static;width:100%;height:auto;margin-top:8px;overflow:hidden}
+ .card{position:static;width:auto;margin:8px 12px 14px;padding:20px}.card h2{font-size:38px;margin-top:8px}.card dl{margin:12px 0 14px}
+ .names text:not(.big){display:none}.names text{paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}.names .w{stroke:none!important}.names .big{font-size:58px}.pin .dot{r:38px}.pin .d{font-size:34px}.pin .n{display:none}.path{stroke-width:8;stroke-dasharray:2 20}.driven{stroke-width:14}
+ .days{display:flex;overflow-x:auto;scroll-snap-type:x proximity}.days button{flex:none;width:136px;scroll-snap-align:start}.days .play{width:auto}
+ .books,.ask{grid-template-columns:1fr;padding:64px 16px;gap:36px}.books li{grid-template-columns:1fr;gap:4px}.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main id="top">
+<section class="map"><header class="top"><a class="logo" href="#top"><i data-truck></i>booktruck</a><nav aria-label="Main"><ul><li><a href="#week">This week</a></li><li><a href="#books">The books</a></li><li><a href="#invite">Invite the truck</a></li></ul></nav></header>
+<h1>Your next book is on its way.</h1>
+<svg id="m" viewBox="0 0 1300 920" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of this week's stops"></svg>
+<article class="card" aria-live="polite"><p class="status" data-label></p><h2 data-place></h2><p class="city" data-city></p><dl><div><dt>Day</dt><dd data-day></dd></div><div><dt>Hours</dt><dd data-hours></dd></div><div data-left><dt data-verb></dt><dd class="count" data-count></dd></div><div><dt>What’s on</dt><dd data-kindof></dd></div></dl><a class="btn" data-dir target="_blank" rel="noopener">Get directions</a><a class="btn alt" data-share target="_blank" rel="noopener">Share on WhatsApp</a></article></section>
+<section class="days" id="week" aria-label="This week"><button class="play" type="button">Drive the week</button></section>
+<section class="books" id="books"><h2>Three ways to leave with a book.</h2><ul><li><h3>Buy</h3><p>Browse the shelves for as long as you like and take home the one you can’t put down.</p></li><li><h3>Borrow</h3><p>Pick a book from the truck, read it, and bring it back when the truck is near you again.</p></li><li><h3>Swap</h3><p>Bring the books you’ve finished. Trade them for something new to you, or donate them.</p></li></ul></section>
+<section class="askwrap" id="invite"><div class="ask"><div><h2>Put your place on the map.</h2><p class="lede">Tell us where you live, study or work. The more people ask from one place, the easier it is to plan a stop there.</p></div>
+<form><fieldset><legend>Where should it park?</legend><div class="types"><label><input type="radio" name="type" value="Housing society" checked><span>Housing society</span></label><label><input type="radio" name="type" value="School or college"><span>School or college</span></label><label><input type="radio" name="type" value="Office"><span>Office</span></label><label><input type="radio" name="type" value="Private event"><span>Private event</span></label></div></fieldset>
+<div><label class="f" for="place">Name of the place</label><input class="in" id="place" name="place" autocomplete="organization"><p class="err" id="place-error"></p></div>
+<div class="two"><div><label class="f" for="area">Area</label><input class="in" id="area" name="area"><p class="err" id="area-error"></p></div><div><label class="f" for="phone">Your phone</label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel"><p class="err" id="phone-error"></p></div></div>
+<button class="btn">Write my invitation</button><div class="result" data-result tabindex="-1" hidden><p data-message></p><a class="btn" target="_blank" rel="noopener">Open in WhatsApp</a><small>Demo: nothing is saved or sent to the truck yet.</small></div></form></div></section>
+</main>
+<footer><a class="logo" href="#top">booktruck</a><p>New Delhi, Noida and Gurgaon. Map simplified; roads are approximate.</p></footer>
+<script>
+/* Shared by all three design demos: sample week, open/closed logic, map geometry, invite form.
+   Every stop and time below is SAMPLE DATA. Replace with the real schedule. Index 0 = Monday. */
+(() => {
+  const STOPS = [
+    { rest: true, place: 'Restocking day', city: 'No stop today', kind: 'The truck is parked while the shelves get refilled' },
+    { place: 'India Gate', city: 'New Delhi', kind: 'Open-air bookshop', from: 11, to: 19, lat: 28.6129, lon: 77.2295 },
+    { place: 'DLF Phase 4', city: 'Gurgaon', kind: 'Society book exhibition', from: 16, to: 20, lat: 28.4640, lon: 77.0850 },
+    { place: 'Lodhi Garden', city: 'New Delhi', kind: 'Open-air bookshop', from: 15, to: 19, lat: 28.5931, lon: 77.2197 },
+    { place: 'Cyber Hub', city: 'Gurgaon', kind: 'After-office pop-up', from: 16, to: 21, lat: 28.4950, lon: 77.0895 },
+    { place: 'Sector 62', city: 'Noida', kind: 'Society book exhibition', from: 10, to: 18, lat: 28.6280, lon: 77.3649 },
+    { place: 'Sector 18', city: 'Noida', kind: 'Weekend book sale', from: 11, to: 19, lat: 28.5700, lon: 77.3260 },
+  ];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DAY = 864e5, HOUR = 36e5, IST = 5.5 * HOUR;
+
+  /* Dates are handled as "Delhi wall clock stored in UTC fields", so visitors abroad see Delhi time. */
+  const preview = new URLSearchParams(location.search).get('state') || 'now';
+  const realNow = () => Date.now() + IST;
+  const midnight = t => Math.floor(t / DAY) * DAY;
+  const dow = t => (new Date(t).getUTCDay() + 6) % 7;
+  let shift = 0;
+  if (preview === 'open' || preview === 'soon') {
+    let day = midnight(realNow());
+    while (STOPS[dow(day)].rest) day += DAY;
+    const s = STOPS[dow(day)];
+    shift = day + (preview === 'open' ? s.from * HOUR + 1.7 * HOUR : s.from * HOUR - 1.4 * HOUR) - realNow();
+  }
+  const now = () => realNow() + shift;
+
+  const clock = h => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const hours = s => s.rest ? 'Closed' : `${clock(s.from)} to ${clock(s.to)}`;
+  const dateOf = i => new Date(midnight(now()) + (i - dow(now())) * DAY);
+  const dateLabel = i => dateOf(i).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function status() {
+    const t = now(), today = dow(t), s = STOPS[today], base = midnight(t);
+    if (!s.rest && t >= base + s.from * HOUR && t < base + s.to * HOUR)
+      return { kind: 'open', today, stop: s, index: today, label: 'Open now', verb: 'Closes in', ms: base + s.to * HOUR - t };
+    if (!s.rest && t < base + s.from * HOUR)
+      return { kind: 'soon', today, stop: s, index: today, label: `Opens at ${clock(s.from)}`, verb: 'Opens in', ms: base + s.from * HOUR - t };
+    for (let n = 1; n < 8; n++) {
+      const i = (today + n) % 7, next = STOPS[i];
+      if (next.rest) continue;
+      const when = n === 1 ? 'tomorrow' : DAYS[i];
+      return { kind: 'closed', today, stop: next, index: i, label: s.rest ? 'No stop today' : 'Closed for today', when, verb: 'Next stop opens in', ms: base + n * DAY + next.from * HOUR - t };
+    }
+  }
+  const count = ms => {
+    const m = Math.max(0, Math.floor(ms / 6e4)), s = Math.max(0, Math.floor(ms / 1e3) % 60);
+    return { h: Math.floor(m / 60), m: m % 60, s, text: `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m ${String(s).padStart(2, '0')}s` };
+  };
+  const directions = s => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+  const share = i => {
+    const s = STOPS[i];
+    return `https://wa.me/?text=${encodeURIComponent(`Booktruck is at ${s.place}, ${s.city} on ${DAYS[i]}, ${dateLabel(i)}, ${hours(s)}. Directions: ${directions(s)}`)}`;
+  };
+
+  /* Map space: 1300 x 920, a straight projection of real coordinates. */
+  const project = (lat, lon) => [(lon - 77.03) * 3513.6, (28.67 - lat) * 4000];
+  const line = pts => {
+    const p = pts.map(([a, b]) => project(a, b));
+    let d = `M${p[0].map(n => n.toFixed(1))}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(n => n.toFixed(1))}`;
+    }
+    return d;
+  };
+
+  function invite(form) {
+    const out = form.querySelector('[data-result]');
+    const fail = (el, msg) => {
+      const e = form.querySelector(`#${el.id}-error`);
+      e.textContent = msg; el.setAttribute('aria-invalid', String(!!msg)); el.setAttribute('aria-describedby', e.id);
+    };
+    form.noValidate = true;
+    form.addEventListener('input', e => { if (e.target.id && form.querySelector(`#${e.target.id}-error`)) fail(e.target, ''); out.hidden = true; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements, bad = [];
+      const need = (el, ok, msg) => { fail(el, ok ? '' : msg); if (!ok) bad.push(el); };
+      need(f.place, f.place.value.trim(), 'Add the name of the society, school or office.');
+      need(f.area, f.area.value.trim(), 'Add the area, such as Sector 50, Noida.');
+      need(f.phone, f.phone.value.replace(/\D/g, '').length >= 10, 'Add a 10-digit phone number so we can reply.');
+      if (bad.length) { out.hidden = true; return bad[0].focus(); }
+      const msg = `Hello! Could Booktruck visit ${f.place.value.trim()} (${f.type.value.toLowerCase()}) in ${f.area.value.trim()}? You can reach me on ${f.phone.value.trim()}.`;
+      out.querySelector('[data-message]').textContent = msg;
+      out.querySelector('a').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      out.hidden = false; out.focus();
+    });
+  }
+
+  /* Demo-only bar for moving between looks and previewing each state. */
+  function bar(current) {
+    const looks = [['bookshop', 'Street-side bookshop'], ['atlas', 'City map'], ['spines', 'Book spines']];
+    const states = [['now', 'Right now'], ['soon', 'Before opening'], ['open', 'While open']];
+    const nav = document.createElement('nav');
+    nav.className = 'demobar'; nav.setAttribute('aria-label', 'Design demo controls');
+    nav.innerHTML = `<p>Design demo with sample stops</p><div>${looks.map(([id, n]) => `<a href="${id}.html?state=${preview}"${id === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>
+      <label>Preview <select>${states.map(([v, n]) => `<option value="${v}"${v === preview ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    nav.querySelector('select').onchange = e => { location.search = `?state=${e.target.value}`; };
+    document.body.prepend(nav);
+  }
+  const tick = fn => { fn(); setInterval(fn, 1000); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.BT = { STOPS, DAYS, status, count, hours, clock, dateLabel, directions, share, project, line, invite, bar, tick, calm };
+})();
+/* Small side-view truck, coloured through currentColor and CSS variables. */
+BT.truck = `<svg viewBox="0 0 92 54" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h50a4 4 0 0 1 4 4v34H3z" fill="currentColor"/><path d="M61 14h15c2 0 3.500 1 4.500 2.700L88 29c.7 1.200 1 2.300 1 3.600V42H61z" fill="currentColor"/><path d="M66 19h9.500l6 10H66z" fill="var(--glass,#fff)"/><path d="M9 12h46v19H9z" fill="var(--glass,#fff)"/><g fill="var(--b1,#edb53e)"><path d="M12 15h4v16h-4zM27 17h4v14h-4zM43 14h4v17h-4z"/></g><g fill="var(--b2,#3153ac)"><path d="M17 18h4v13h-4zM32 15h5v16h-5zM48 18h4v13h-4z"/></g><path d="M7 31h50v3H7z" fill="var(--b1,#edb53e)"/><circle cx="18" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/><circle cx="74" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/></svg>`;
+</script>
+<script>
+const $=s=>document.querySelector(s),P=BT.project,L=BT.line;
+BT.bar('atlas');BT.invite($('form'));document.querySelectorAll('[data-truck]').forEach(e=>e.innerHTML=BT.truck);
+const yamuna=[[28.76,77.215],[28.70,77.232],[28.664,77.249],[28.627,77.256],[28.6,77.264],[28.575,77.284],[28.546,77.311],[28.52,77.337],[28.49,77.358],[28.45,77.40],[28.40,77.45],[28.3,77.55]];
+const ring=[[28.664,77.238],[28.69,77.2],[28.668,77.135],[28.645,77.124],[28.592,77.162],[28.568,77.208],[28.566,77.235],[28.572,77.257],[28.59,77.256],[28.628,77.247],[28.664,77.238]];
+const major=[ring,[[28.592,77.162],[28.548,77.122],[28.502,77.093],[28.447,77.038],[28.40,77.0]],[[28.568,77.205],[28.545,77.203],[28.525,77.185],[28.494,77.145],[28.479,77.08]],[[28.572,77.257],[28.577,77.29],[28.568,77.325],[28.52,77.36],[28.45,77.42],[28.3,77.55]],[[28.617,77.24],[28.622,77.3],[28.628,77.37],[28.66,77.75]],[[28.79,77.12],[28.7,77.165],[28.645,77.19],[28.6129,77.2295],[28.5931,77.2197],[28.568,77.208]]];
+const minor=[[[28.66,76.6],[28.63,77.03],[28.62,77.09],[28.592,77.162]],[[28.566,77.235],[28.53,77.24],[28.49,77.3],[28.3,77.33]],[[28.545,77.203],[28.55,77.25],[28.546,77.311],[28.545,77.34]],[[28.85,77.25],[28.68,77.28],[28.64,77.29],[28.60,77.31],[28.57,77.326]],[[28.85,77.3],[28.65,77.33],[28.6,77.35],[28.55,77.38],[28.4,77.6]],[[28.62,76.7],[28.56,77.03],[28.53,77.07],[28.502,77.093]],[[28.502,77.093],[28.464,77.085],[28.3,77.09]],[[28.3,77.0],[28.42,77.06],[28.45,77.1],[28.47,77.15],[28.51,77.24],[28.53,77.24]],[[28.645,77.19],[28.6129,77.2295],[28.6,77.264]],[[28.68,76.6],[28.64,77.03],[28.645,77.124],[28.645,77.19],[28.65,77.24]]];
+const park=(a,b,w,h,r)=>{const[x,y]=P(a,b);return`<path transform="translate(${x} ${y}) rotate(${r})" d="M${-w} 0C${-w} ${-h} ${-w*.3} ${-h*1.1} ${w*.2} ${-h*.9}S${w*1.1} ${-h*.4} ${w} ${h*.3}S${w*.2} ${h*1.1} ${-w*.4} ${h}S${-w} ${h*.6} ${-w} 0Z"/>`};
+const T=(a,b,t,c='')=>{const[x,y]=P(a,b);return`<text x="${x}" y="${y}" class="${c}" text-anchor="middle">${t}</text>`};
+const mark=(a,b,d)=>{const[x,y]=P(a,b);return`<g transform="translate(${x} ${y})">${d}</g>`};
+const live=BT.STOPS.map((s,i)=>({...s,i})).filter(s=>!s.rest),bend=[0,-.13,.16,-.2,-.2,.32],route=live.map((s,k)=>{const[x,y]=P(s.lat,s.lon);if(!k)return`M${x} ${y}`;const[a,b]=P(live[k-1].lat,live[k-1].lon),n=bend[k];return`Q${(a+x)/2-(y-b)*n} ${(b+y)/2+(x-a)*n} ${x} ${y}`}).join('');
+const side={1:[30,-10,'start'],2:[30,8,'start'],3:[-30,24,'end'],4:[-30,2,'end'],5:[0,-32,'middle'],6:[30,34,'start']};
+$('#m').innerHTML=`<g fill="var(--park)">${park(28.612,77.172,40,70,12)}${park(28.5925,77.2215,40,24,0)}${park(28.527,77.172,58,40,-30)}${park(28.485,77.13,80,46,-35)}${park(28.553,77.303,20,34,-40)}${park(28.61,77.236,34,16,-10)}${park(28.555,77.195,22,18,0)}${park(28.603,77.34,26,20,0)}${park(28.54,77.35,34,20,30)}</g>
+<path d="${L(yamuna)}" fill="none" stroke="var(--water)" stroke-width="34"/><g class="roads"><g class="minor">${minor.map(r=>`<path d="${L(r)}"/>`).join('')}</g>${major.map(r=>`<path d="${L(r)}" stroke-width="11"/>`).join('')}</g>
+<g class="marks">${mark(28.513,77.197,'<path d="M-9 0L-5-62H5L9 0Z"/><path class="c" d="M-8-14H8M-7-30H7M-6-45H6"/><path d="M-4-62Q0-72 4-62Z"/>')}${mark(28.648,77.226,'<path d="M-36 0V-22H-30V-27H-24V-22H-14V-34H-9V-40H-4V-34H4V-40H9V-34H14V-22H24V-27H30V-22H36V0Z"/><path class="f" d="M-6 0V-13Q0-22 6-13V0Z"/><path d="M-13-36Q-9-48-5-36ZM5-36Q9-48 13-36Z"/>')}${mark(28.544,77.268,'<path d="M0-46Q14-26 6 0H-6Q-14-26 0-46Z"/><path d="M-17-36Q0-18-6 0H-20Q-28-16-17-36ZM17-36Q0-18 6 0H20Q28-16 17-36Z"/><path d="M-36-22Q-20-14-19 0H-36Q-42-10-36-22ZM36-22Q20-14 19 0H36Q42-10 36-22Z"/>')}${mark(28.550,77.088,'<path d="M-30-14L-22-16-14-9 0-12-14-34H-7L14-15 28-18Q36-18 34-12 32-8 24-6L-20 2Z"/>')}</g><g class="names">${T(28.638,77.163,'New Delhi','big')}${T(28.4555,77.150,'Gurgaon','big')}${T(28.545,77.345,'Noida','big')}<path id="yl" d="${L(yamuna)}" fill="none"/><text class="w" dy="6"><textPath href="#yl" startOffset="42%">Yamuna</textPath></text>${T(28.505,77.197,'Qutub Minar')}${T(28.640,77.226,'Red Fort')}${T(28.541,77.088,'Airport')}${T(28.536,77.268,'Lotus Temple')}${T(28.606,77.297,'Mayur Vihar')}</g>
+<path class="path" d="${route}"/><path class="driven" d="${route}"/>
+${live.map(s=>{const[x,y]=P(s.lat,s.lon),[a,b,c]=side[s.i];return`<g class="pin" data-i="${s.i}" tabindex="0" role="button" aria-label="${BT.DAYS[s.i]}: ${s.place}, ${s.city}, ${BT.hours(s)}" transform="translate(${x} ${y})"><circle class="hit" r="44"/><circle class="dot" r="21"/><text class="d" dy=".35em">${BT.DAYS[s.i].slice(0,2)}</text><text class="n" x="${a}" y="${b}" text-anchor="${c}">${s.place}</text></g>`}).join('')}
+<g class="van" pointer-events="none"><svg x="-42" y="-74" width="84" height="50" viewBox="0 0 92 54">${BT.truck.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
+const path=$('.driven'),van=$('.van'),total=path.getTotalLength(),at={};
+live.forEach(s=>{const[x,y]=P(s.lat,s.lon);let best=1e9;for(let l=(s.i>1?at[s.i-1]+1:0);l<=total;l+=2){const p=path.getPointAtLength(l),d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;at[s.i]=l}}});
+let pos=0,raf,playing=false,sel;const st0=BT.status();
+function place(l){pos=l;const p=path.getPointAtLength(l),big=innerWidth<=700?1.6:1;van.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${big})`);path.style.strokeDasharray=`${l} ${total}`}
+function drive(to,ms=1300){cancelAnimationFrame(raf);if(BT.calm){place(to);return Promise.resolve()}const a=pos,t0=performance.now();return new Promise(r=>{(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,4);place(a+(to-a)*e);k<1?raf=requestAnimationFrame(f):r()})(t0)})}
+const week=$('#week');week.insertAdjacentHTML('beforeend',BT.STOPS.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><b>${BT.DAYS[i].slice(0,3)}</b><span>${s.place}</span><span>${s.city}</span></button>`).join(''));
+function show(i,ms){sel=i;const s=BT.STOPS[i],st=BT.status(),isT=i===st.today;
+ document.querySelectorAll('.pin').forEach(p=>{p.classList.toggle('sel',+p.dataset.i===i);p.classList.toggle('today',+p.dataset.i===st.today)});
+ week.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ $('.card').dataset.kind=isT?st.kind:'';$('[data-label]').textContent=isT?st.label:i===st.index?'Next stop':i<st.today?'Been and gone':'Coming up';
+ $('[data-place]').textContent=s.place;$('[data-city]').textContent=s.city;$('[data-day]').textContent=`${BT.DAYS[i]}, ${BT.dateLabel(i)}`;$('[data-hours]').textContent=BT.hours(s);$('[data-kindof]').textContent=s.rest?'Shelves being refilled':s.kind;$('[data-left]').hidden=i!==st.index;
+ $('[data-dir]').hidden=$('[data-share]').hidden=!!s.rest;if(s.rest)return Promise.resolve();$('[data-dir]').href=BT.directions(s);$('[data-share]').href=BT.share(i);return drive(at[i],ms)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){playing=false;show(+t.dataset.i)}});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();playing=false;show(+t.dataset.i)}});
+const play=$('.play');play.onclick=async()=>{if(playing){playing=false;return}playing=true;play.textContent='Stop';place(at[1]);for(const s of live){if(!playing)break;await show(s.i,1500);await new Promise(r=>setTimeout(r,700))}if(playing)show(BT.status().index);playing=false;play.textContent='Drive the week'};
+place(at[st0.index]);show(st0.index);addEventListener('resize',()=>place(pos));
+BT.tick(()=>{const s=BT.status();$('[data-verb]').textContent=s.verb;$('[data-count]').textContent=BT.count(s.ms).text});
+</script>
+</body></html>

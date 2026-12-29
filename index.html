@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booktruck: find the book truck in Delhi, Noida and Gurgaon</title>
+<meta name="description" content="See where Booktruck is parked today and for the rest of the week, or invite it to your society.">
+<meta name="theme-color" content="#2740d6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Booktruck">
+<meta property="og:title" content="Booktruck: find the book truck near you">
+<meta property="og:description" content="See this week’s stops across Delhi, Noida and Gurgaon, or invite the truck to your society.">
+<meta property="og:url" content="/"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/shelf.css">
+<script type="application/json" id="stops">null</script>
+<script type="module" src="/site/shelf.ts"></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="#top">Booktruck</a><nav aria-label="Main"><ul><li><a href="#week">This week</a></li><li><a href="#books">The books</a></li><li class="keep"><a href="#invite">Invite the truck</a></li></ul></nav></header>
+<main id="top">
+<section class="hero"><div class="intro"><h1>Pull out a day. Find the truck.</h1><div class="next"><p class="sample" hidden>Sample stops</p><p><span data-verb>Finding the truck</span><b data-count></b></p><p class="failed" role="alert" hidden>This week’s stops didn’t load. <button class="plain" type="button">Try again</button></p></div></div>
+<ol class="shelf" id="week" aria-label="This week’s stops"></ol><div class="plank"><div class="van"></div></div>
+<noscript>Turn on JavaScript to see this week’s stops.</noscript></section>
+<section class="trade" id="books"><div><h2><span>Buy one.</span> <span>Borrow one.</span> <span>Swap one.</span></h2><ul><li><b>Buy:</b> browse the shelves for as long as you like and take home the one you can’t put down.</li><li><b>Borrow:</b> pick a book, read it, and bring it back when the truck is near you again.</li><li><b>Swap:</b> bring the books you’ve finished. Trade them for something new to you, or donate them.</li></ul></div></section>
+<section class="invite" id="invite"><div><div><h2>Give your society its own day.</h2><p class="lede">Tell us where you live, study or work. The more people ask from one place, the easier it is to plan a stop there.</p></div>
+<div><form novalidate><fieldset><legend>Where should it park?</legend><div class="types"><label><input type="radio" name="type" value="Housing society" checked><span>Housing society</span></label><label><input type="radio" name="type" value="School or college"><span>School or college</span></label><label><input type="radio" name="type" value="Office"><span>Office</span></label><label><input type="radio" name="type" value="Private event"><span>Private event</span></label></div></fieldset>
+<div><label class="f" for="place">Name of the place</label><input class="in" id="place" name="place" maxlength="80" autocomplete="organization" aria-describedby="place-error"><p class="err" id="place-error"></p></div>
+<div class="two"><div><label class="f" for="area">Area</label><input class="in" id="area" name="area" maxlength="80" aria-describedby="area-error"><p class="err" id="area-error"></p></div><div><label class="f" for="phone">Your mobile number</label><input class="in" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="phone-error phone-hint"><p class="err" id="phone-error"></p><p class="hint" id="phone-hint">Only used to reply about this visit.</p></div></div>
+<p class="err" id="form-error" role="alert"></p><button class="btn">Send invitation</button></form>
+<div class="sent" tabindex="-1" hidden><h3></h3><p>Now get your neighbours to ask too. Places with more requests are easier to plan for.</p><a class="btn alt" target="_blank" rel="noopener">Ask neighbours on WhatsApp</a><button class="plain" type="button">Invite it somewhere else</button></div></div></div></section>
+</main>
+<dialog aria-labelledby="share-title"><div class="share"><img width="1080" height="1520" alt=""><div class="share-side"><h2 id="share-title">Share this stop</h2><p>Send the poster to any app, or send just the details on WhatsApp.</p><div class="acts"><button class="btn" type="button" id="share-copy">Copy poster</button><button class="btn alt" type="button" id="share-save">Save poster</button><button class="btn alt" type="button" id="share-app">Send to an app</button><a class="btn alt" id="share-open" target="_blank" rel="noopener">Send details on WhatsApp</a></div><p class="said" id="share-said" role="status"></p><button class="plain" type="button" id="share-close">Close</button></div></div></dialog>
+<footer><a class="logo" href="#top">Booktruck</a><p>New Delhi, Noida and Gurgaon</p></footer>
+</body></html>

@@ -1,0 +1,11 @@
+{
+ "title":"Pick a look for Booktruck",
+ "question":"Which direction should become your website? The stops and times shown are demo content.",
+ "options":[
+  {"id":"atlas","kind":"assigned","label":"Neighborhood atlas","thesis":"Explore a playful city map to find your next book stop.","palette":["#e2eee5","#153b32","#ed753c"],"materials":["printed city map","transit linework"],"viewport":"Interactive NCR map, selected stop details, day-by-day route.","risk":"Less emphasis on the truck itself.","comp":".impeccable/mocks/decision/atlas.png","raised":[{"from":"Raku","raise":"The map owns the first viewport."},{"from":"Paper menagerie","raise":"Stop details remain readable without motion."},{"from":"ASCII","raise":"One disciplined label rhythm."},{"from":"Collider","raise":"Selection isolates a stop clearly."},{"from":"Fight poster","raise":"Today's location has clear typographic priority."},{"from":"Portrait plate","raise":"Consistent details across every stop."}]},
+  {"id":"bookshop","kind":"pick","kicker":"IMPECCABLE’S PICK","label":"Street-side bookshop","thesis":"A cheerful green book truck, with today's stop right on its sign.","palette":["#dcebd9","#174b3c","#edb53e","#3153ac"],"materials":["painted truck signage","book jackets"],"viewport":"A large illustrated truck carries the current location; weekly route below.","risk":"A familiar illustrated small-business approach.","comp":".impeccable/mocks/decision/bookshop.png"}
+ ],
+ "canon":true,
+ "canonCard":{"kind":"canon","label":"The usual","thesis":"A clean bookshop homepage with a prominent location panel.","palette":["#faf9f6","#22382e","#bd623b"],"materials":["white page","editorial photography"],"viewport":"Navigation, headline, truck photo, location panel and weekly schedule.","risk":"Familiar and less distinctive.","comp":".impeccable/mocks/decision/canon.png"},
+ "buildPath":{"value":"comp","toggle":true},"reroll":{"registers":["safer","bolder"]},"steer":true
+}

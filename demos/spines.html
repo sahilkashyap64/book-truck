@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booktruck: seven days, seven stops, one shelf</title>
+<meta name="description" content="Pull a day off the shelf to see where Booktruck will be.">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--cobalt:#2740d6;--deep:#101b6b;--lime:#d9f25f;--pink:#ff9ec4;--red:#e9402a;--gold:#ffb81c;--teal:#0d8f7f;--sky:#a8dcff;--white:#fbfbff}
+body{background:var(--cobalt);color:var(--white);font:18px/1.5 "Anek Latin",sans-serif;accent-color:var(--red)}
+::selection{background:var(--lime);color:var(--deep)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:"Rozha One",serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 40px 0}
+.logo{font:400 34px/1 "Rozha One",serif;color:var(--lime);text-decoration:none}
+.top ul{display:flex;gap:28px}.top li a{color:inherit;text-decoration:none;font-weight:600;padding:10px 0;display:block}.top li a:hover{color:var(--lime)}
+.hero{height:max(600px,calc(100svh - 112px));display:flex;flex-direction:column;padding:14px 40px 0}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:26px}
+h1{font-size:clamp(44px,5.6vw,86px);max-width:15ch}
+.intro p{text-align:right;font-size:18px;line-height:1.3;flex:none}.intro b{display:block;font:700 40px/1 "Khand",sans-serif;color:var(--lime);letter-spacing:.01em}
+.shelf{flex:1;min-height:0;display:flex;align-items:flex-end;gap:5px;list-style:none}
+.book{display:flex;height:var(--h);min-width:0;flex:var(--w) 1 0;color:var(--fg);transition:flex-grow .7s cubic-bezier(.16,1,.3,1),height .7s cubic-bezier(.16,1,.3,1)}
+.book.sel{height:100%;flex-grow:4.6}
+.spine{flex:1 0 74px;border:0;background:var(--bg);color:inherit;padding:18px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:5px 5px 0 0;overflow:hidden;box-shadow:inset 9px 0 12px -8px #0005,inset -9px 0 12px -8px #0004;transition:filter .2s,flex-basis .7s}
+.book.sel .spine{flex:0 0 92px;border-radius:5px 0 0 0}.book:not(.sel) .spine:hover{filter:brightness(1.1)}
+.spine b{font:700 26px/1 "Khand",sans-serif;text-transform:none}
+.spine .t{writing-mode:vertical-rl;font:var(--face);white-space:nowrap;flex:1;display:flex;align-items:center;justify-content:center;line-height:1}
+.spine i{width:56%;height:12px;border-top:3px solid;border-bottom:3px solid}
+.cover{flex:0 0 0;width:0;overflow:hidden;background:var(--bg);border-radius:0 10px 0 0;border-left:0 solid #0003}
+.sel .cover{flex:1 1 0;border-left-width:3px}
+.in-cover{height:100%;min-width:350px;padding:30px 32px 30px;display:flex;flex-direction:column;opacity:0}
+.sel .in-cover{opacity:1;transition:opacity .35s .25s}
+.cover .st{font-weight:700;font-size:19px}.cover h2{font-size:clamp(48px,5vw,80px);margin:auto 0 10px}.cover .c{font-size:24px;font-weight:600;line-height:1.25}
+.cover .h{font:700 32px/1 "Khand";margin-top:12px}.cover .btns{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 22px;border:0;border-radius:6px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;transition:background .2s}.btn:hover{background:#1f2e96}
+.btn.alt{background:var(--white);color:var(--deep)}.btn.alt:hover{background:var(--lime)}
+.plank{height:62px;background:var(--deep);position:relative;margin:0 -40px}
+.van{position:absolute;left:0;top:4px;width:84px;margin-left:-42px;color:var(--lime);--glass:var(--deep);--rim:var(--deep);--b1:var(--gold);--b2:var(--pink);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.trade{background:var(--lime);color:var(--deep)}.trade>div{max-width:1440px;margin:auto;padding:100px 40px 110px}
+.trade p.big{font:400 clamp(44px,6.7vw,100px)/.98 "Rozha One",serif;letter-spacing:-.015em}
+.big span{white-space:nowrap}.trade ul{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px;font-size:19px}.trade li b{font-weight:800}
+.invite{background:var(--pink);color:var(--deep)}.invite>div{max-width:1440px;margin:auto;padding:96px 40px 104px;display:grid;grid-template-columns:5fr 6fr;gap:72px}
+.invite h2{font-size:clamp(44px,5.6vw,86px)}.lede{font-size:21px;margin-top:20px;max-width:36ch}
+form{display:grid;gap:18px}legend,label.f{font-weight:700;display:block;margin-bottom:6px}
+.types{display:flex;flex-wrap:wrap;gap:6px}.types label{position:relative;cursor:pointer}.types input{position:absolute;opacity:0;inset:0}.types span{display:block;padding:12px 16px;border-radius:6px;background:#ffc6dd;font-weight:600}.types span:hover{background:#ffd9e8}.types input:checked+span{background:var(--deep);color:#fff}.types input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
+.trade :focus-visible,.invite :focus-visible,.cover :focus-visible{outline-color:var(--deep)}
+.in{width:100%;min-height:52px;padding:8px 16px;border:0;border-bottom:3px solid var(--deep);border-radius:6px 6px 0 0;background:#fff}.err{color:#8c0f1f;font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .btn{justify-self:start}
+.result{background:var(--deep);color:#fff;padding:22px 24px;border-radius:6px;display:grid;gap:12px;justify-items:start}.result:focus-visible{outline-color:var(--deep)}
+footer{background:var(--deep);padding:34px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+@media(max-width:1000px) and (min-width:701px){.spine{flex-basis:44px}.book.sel .spine{flex-basis:56px}.in-cover{min-width:260px;padding:22px}}
+@media(max-width:700px){
+ .top{padding:14px 16px 0}.top ul{display:none}
+ .hero{height:auto;padding:14px 16px 0}.intro{flex-direction:column;align-items:start;gap:14px;padding-bottom:18px}.intro p{text-align:left}.intro b{font-size:34px}h1{font-size:44px}
+ .shelf{flex-direction:column;align-items:stretch;gap:3px}
+ .book,.book.sel{height:auto;flex:none;flex-direction:column;width:var(--mw)}.book.sel{width:100%}.book{transition:width .5s cubic-bezier(.16,1,.3,1);margin-inline:auto}
+ .spine,.book.sel .spine{flex:none;flex-direction:row;padding:0 16px;min-height:56px;gap:14px;border-radius:4px;box-shadow:inset 0 9px 12px -8px #0004,inset 0 -9px 12px -8px #0005}.book.sel .spine{border-radius:4px 4px 0 0}
+ .spine .t{writing-mode:horizontal-tb;font-size:25px;justify-content:flex-start}.spine i{width:12px;height:32px;border:0;border-left:3px solid;border-right:3px solid}.spine b{width:42px;text-align:left}
+ .cover,.sel .cover{flex:none}.cover{display:grid;grid-template-rows:0fr;width:100%;border:0!important;border-radius:0 0 8px 8px;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}.sel .cover{grid-template-rows:1fr}.in-cover{min-width:0;min-height:0;height:auto;overflow:hidden;padding:0 18px}.sel .in-cover{padding:16px 18px 20px}.cover h2{display:none}.cover .c{margin-top:8px}.btns .btn{flex:1 1 100%}
+ .plank{margin:0 -16px}.trade>div,.invite>div{padding:64px 16px}.trade ul,.invite>div,.two{grid-template-columns:1fr}.trade ul{gap:20px;margin-top:32px}.invite>div{gap:32px}footer{padding:28px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#top">Booktruck</a><nav aria-label="Main"><ul><li><a href="#week">This week</a></li><li><a href="#books">The books</a></li><li><a href="#invite">Invite the truck</a></li></ul></nav></header>
+<main id="top">
+<section class="hero"><div class="intro"><h1>Pull out a day. Find the truck.</h1><p><span data-verb></span><b class="count" data-count></b></p></div>
+<ol class="shelf" id="week"></ol><div class="plank"><i class="van" data-truck></i></div></section>
+<section class="trade" id="books"><div><p class="big"><span>Buy one.</span> <span>Borrow one.</span> <span>Swap one.</span></p><ul><li><b>Buy:</b> browse the shelves for as long as you like and take home the one you can’t put down.</li><li><b>Borrow:</b> pick a book, read it, and bring it back when the truck is near you again.</li><li><b>Swap:</b> bring the books you’ve finished. Trade them for something new to you, or donate them.</li></ul></div></section>
+<section class="invite" id="invite"><div><div><h2>Give your society its own day.</h2><p class="lede">Tell us where you live, study or work. The more people ask from one place, the easier it is to plan a stop there.</p></div>
+<form><fieldset><legend>Where should it park?</legend><div class="types"><label><input type="radio" name="type" value="Housing society" checked><span>Housing society</span></label><label><input type="radio" name="type" value="School or college"><span>School or college</span></label><label><input type="radio" name="type" value="Office"><span>Office</span></label><label><input type="radio" name="type" value="Private event"><span>Private event</span></label></div></fieldset>
+<div><label class="f" for="place">Name of the place</label><input class="in" id="place" name="place" autocomplete="organization"><p class="err" id="place-error"></p></div>
+<div class="two"><div><label class="f" for="area">Area</label><input class="in" id="area" name="area"><p class="err" id="area-error"></p></div><div><label class="f" for="phone">Your phone</label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel"><p class="err" id="phone-error"></p></div></div>
+<button class="btn">Write my invitation</button><div class="result" data-result tabindex="-1" hidden><p data-message></p><a class="btn alt" target="_blank" rel="noopener">Open in WhatsApp</a><small>Demo: nothing is saved or sent to the truck yet.</small></div></form></div></section>
+</main>
+<footer><a class="logo" href="#top">Booktruck</a><p>New Delhi, Noida and Gurgaon</p></footer>
+<script>
+/* Shared by all three design demos: sample week, open/closed logic, map geometry, invite form.
+   Every stop and time below is SAMPLE DATA. Replace with the real schedule. Index 0 = Monday. */
+(() => {
+  const STOPS = [
+    { rest: true, place: 'Restocking day', city: 'No stop today', kind: 'The truck is parked while the shelves get refilled' },
+    { place: 'India Gate', city: 'New Delhi', kind: 'Open-air bookshop', from: 11, to: 19, lat: 28.6129, lon: 77.2295 },
+    { place: 'DLF Phase 4', city: 'Gurgaon', kind: 'Society book exhibition', from: 16, to: 20, lat: 28.4640, lon: 77.0850 },
+    { place: 'Lodhi Garden', city: 'New Delhi', kind: 'Open-air bookshop', from: 15, to: 19, lat: 28.5931, lon: 77.2197 },
+    { place: 'Cyber Hub', city: 'Gurgaon', kind: 'After-office pop-up', from: 16, to: 21, lat: 28.4950, lon: 77.0895 },
+    { place: 'Sector 62', city: 'Noida', kind: 'Society book exhibition', from: 10, to: 18, lat: 28.6280, lon: 77.3649 },
+    { place: 'Sector 18', city: 'Noida', kind: 'Weekend book sale', from: 11, to: 19, lat: 28.5700, lon: 77.3260 },
+  ];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DAY = 864e5, HOUR = 36e5, IST = 5.5 * HOUR;
+
+  /* Dates are handled as "Delhi wall clock stored in UTC fields", so visitors abroad see Delhi time. */
+  const preview = new URLSearchParams(location.search).get('state') || 'now';
+  const realNow = () => Date.now() + IST;
+  const midnight = t => Math.floor(t / DAY) * DAY;
+  const dow = t => (new Date(t).getUTCDay() + 6) % 7;
+  let shift = 0;
+  if (preview === 'open' || preview === 'soon') {
+    let day = midnight(realNow());
+    while (STOPS[dow(day)].rest) day += DAY;
+    const s = STOPS[dow(day)];
+    shift = day + (preview === 'open' ? s.from * HOUR + 1.7 * HOUR : s.from * HOUR - 1.4 * HOUR) - realNow();
+  }
+  const now = () => realNow() + shift;
+
+  const clock = h => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const hours = s => s.rest ? 'Closed' : `${clock(s.from)} to ${clock(s.to)}`;
+  const dateOf = i => new Date(midnight(now()) + (i - dow(now())) * DAY);
+  const dateLabel = i => dateOf(i).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function status() {
+    const t = now(), today = dow(t), s = STOPS[today], base = midnight(t);
+    if (!s.rest && t >= base + s.from * HOUR && t < base + s.to * HOUR)
+      return { kind: 'open', today, stop: s, index: today, label: 'Open now', verb: 'Closes in', ms: base + s.to * HOUR - t };
+    if (!s.rest && t < base + s.from * HOUR)
+      return { kind: 'soon', today, stop: s, index: today, label: `Opens at ${clock(s.from)}`, verb: 'Opens in', ms: base + s.from * HOUR - t };
+    for (let n = 1; n < 8; n++) {
+      const i = (today + n) % 7, next = STOPS[i];
+      if (next.rest) continue;
+      const when = n === 1 ? 'tomorrow' : DAYS[i];
+      return { kind: 'closed', today, stop: next, index: i, label: s.rest ? 'No stop today' : 'Closed for today', when, verb: 'Next stop opens in', ms: base + n * DAY + next.from * HOUR - t };
+    }
+  }
+  const count = ms => {
+    const m = Math.max(0, Math.floor(ms / 6e4)), s = Math.max(0, Math.floor(ms / 1e3) % 60);
+    return { h: Math.floor(m / 60), m: m % 60, s, text: `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m ${String(s).padStart(2, '0')}s` };
+  };
+  const directions = s => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+  const share = i => {
+    const s = STOPS[i];
+    return `https://wa.me/?text=${encodeURIComponent(`Booktruck is at ${s.place}, ${s.city} on ${DAYS[i]}, ${dateLabel(i)}, ${hours(s)}. Directions: ${directions(s)}`)}`;
+  };
+
+  /* Map space: 1300 x 920, a straight projection of real coordinates. */
+  const project = (lat, lon) => [(lon - 77.03) * 3513.6, (28.67 - lat) * 4000];
+  const line = pts => {
+    const p = pts.map(([a, b]) => project(a, b));
+    let d = `M${p[0].map(n => n.toFixed(1))}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(n => n.toFixed(1))}`;
+    }
+    return d;
+  };
+
+  function invite(form) {
+    const out = form.querySelector('[data-result]');
+    const fail = (el, msg) => {
+      const e = form.querySelector(`#${el.id}-error`);
+      e.textContent = msg; el.setAttribute('aria-invalid', String(!!msg)); el.setAttribute('aria-describedby', e.id);
+    };
+    form.noValidate = true;
+    form.addEventListener('input', e => { if (e.target.id && form.querySelector(`#${e.target.id}-error`)) fail(e.target, ''); out.hidden = true; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements, bad = [];
+      const need = (el, ok, msg) => { fail(el, ok ? '' : msg); if (!ok) bad.push(el); };
+      need(f.place, f.place.value.trim(), 'Add the name of the society, school or office.');
+      need(f.area, f.area.value.trim(), 'Add the area, such as Sector 50, Noida.');
+      need(f.phone, f.phone.value.replace(/\D/g, '').length >= 10, 'Add a 10-digit phone number so we can reply.');
+      if (bad.length) { out.hidden = true; return bad[0].focus(); }
+      const msg = `Hello! Could Booktruck visit ${f.place.value.trim()} (${f.type.value.toLowerCase()}) in ${f.area.value.trim()}? You can reach me on ${f.phone.value.trim()}.`;
+      out.querySelector('[data-message]').textContent = msg;
+      out.querySelector('a').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      out.hidden = false; out.focus();
+    });
+  }
+
+  /* Demo-only bar for moving between looks and previewing each state. */
+  function bar(current) {
+    const looks = [['bookshop', 'Street-side bookshop'], ['atlas', 'City map'], ['spines', 'Book spines']];
+    const states = [['now', 'Right now'], ['soon', 'Before opening'], ['open', 'While open']];
+    const nav = document.createElement('nav');
+    nav.className = 'demobar'; nav.setAttribute('aria-label', 'Design demo controls');
+    nav.innerHTML = `<p>Design demo with sample stops</p><div>${looks.map(([id, n]) => `<a href="${id}.html?state=${preview}"${id === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>
+      <label>Preview <select>${states.map(([v, n]) => `<option value="${v}"${v === preview ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    nav.querySelector('select').onchange = e => { location.search = `?state=${e.target.value}`; };
+    document.body.prepend(nav);
+  }
+  const tick = fn => { fn(); setInterval(fn, 1000); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.BT = { STOPS, DAYS, status, count, hours, clock, dateLabel, directions, share, project, line, invite, bar, tick, calm };
+})();
+/* Small side-view truck, coloured through currentColor and CSS variables. */
+BT.truck = `<svg viewBox="0 0 92 54" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h50a4 4 0 0 1 4 4v34H3z" fill="currentColor"/><path d="M61 14h15c2 0 3.500 1 4.500 2.700L88 29c.7 1.200 1 2.300 1 3.600V42H61z" fill="currentColor"/><path d="M66 19h9.500l6 10H66z" fill="var(--glass,#fff)"/><path d="M9 12h46v19H9z" fill="var(--glass,#fff)"/><g fill="var(--b1,#edb53e)"><path d="M12 15h4v16h-4zM27 17h4v14h-4zM43 14h4v17h-4z"/></g><g fill="var(--b2,#3153ac)"><path d="M17 18h4v13h-4zM32 15h5v16h-5zM48 18h4v13h-4z"/></g><path d="M7 31h50v3H7z" fill="var(--b1,#edb53e)"/><circle cx="18" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/><circle cx="74" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/></svg>`;
+</script>
+<script>
+const $=s=>document.querySelector(s);
+BT.bar('spines');BT.invite($('form'));$('[data-truck]').innerHTML=BT.truck;
+const rozha='400 44px "Rozha One"',khand='700 46px Khand',baloo='800 40px "Baloo 2"',anek='800 38px "Anek Latin"';
+const look=[['var(--sky)','var(--deep)',76,.8,khand,86],['var(--red)','#fff',96,1.1,rozha,96],['var(--gold)','var(--deep)',84,.9,baloo,90],['var(--teal)','#fff',91,1.2,khand,98],['var(--pink)','var(--deep)',79,.85,anek,88],['var(--white)','var(--red)',93,1,rozha,94],['var(--lime)','var(--deep)',87,1.05,baloo,91]];
+const shelf=$('.shelf');
+shelf.innerHTML=BT.STOPS.map((s,i)=>{const[b,f,h,w,face,mw]=look[i];return`<li class="book" style="--bg:${b};--fg:${f};--h:${h}%;--w:${w};--mw:${mw}%"><button class="spine" style='--face:${face}' aria-expanded="false" aria-label="${BT.DAYS[i]}: ${s.place}, ${s.city}"><b>${BT.DAYS[i].slice(0,3)}</b><span class="t">${s.place}</span><i></i></button><div class="cover" inert><div class="in-cover"><p class="st"></p><h2>${s.place}</h2><p class="c">${s.city}${s.rest?'':`<br>${s.kind}`}</p>${s.rest?`<p class="c" style="margin:14px 0 auto;font-weight:400">${s.kind}.</p>`:`<p class="h">${BT.hours(s)}</p><div class="btns"><a class="btn" href="${BT.directions(s)}" target="_blank" rel="noopener">Get directions</a><a class="btn alt" href="${BT.share(i)}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`}</div></div></li>`}).join('');
+const books=[...shelf.children];let sel;
+function park(){const b=books[sel].getBoundingClientRect(),p=$('.plank').getBoundingClientRect(),phone=innerWidth<=700;$('.van').style.transform=`translateX(${phone?60+sel*(p.width-120)/6:b.left-p.left+b.width/2}px)`}
+function show(i){sel=i;const st=BT.status();books.forEach((b,n)=>{const on=n===i;b.classList.toggle('sel',on);b.firstChild.setAttribute('aria-expanded',on);b.children[1].inert=!on;b.querySelector('.st').textContent=`${n===st.today?st.label:n===st.index?'Next stop':n<st.today?'Been and gone':'Coming up'}, ${BT.DAYS[n]} ${BT.dateLabel(n)}`});park();setTimeout(park,720)}
+books.forEach((b,i)=>b.firstChild.onclick=()=>show(i));
+show(BT.status().index);addEventListener('resize',park);
+BT.tick(()=>{const s=BT.status();$('[data-verb]').textContent=s.kind==='closed'?`${s.verb}`:s.verb;$('[data-count]').textContent=BT.count(s.ms).text});
+</script>
+</body></html>

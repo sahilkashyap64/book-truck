@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booktruck: a bookshop that parks near you in Delhi, Noida and Gurgaon</title>
+<meta name="description" content="Find today's Booktruck stop, see the week's route, or invite the truck to your society.">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--mint:#e8f4d4;--jade:#0c4a35;--jade2:#083526;--mango:#ffc42e;--cobalt:#1f489f;--cream:#fdf0c6;--soft:#2f5c47}
+body{background:var(--mint);color:var(--jade2);font:18px/1.55 "Mukta",sans-serif;accent-color:var(--cobalt)}
+::selection{background:var(--mango);color:var(--jade2)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.logo,.btn,.sign strong{font-family:"Baloo 2",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 48px 6px;position:relative;z-index:2}
+.logo{font-size:32px;font-weight:800;color:var(--jade);text-decoration:none;display:flex;gap:10px;align-items:center;line-height:1}
+.logo svg{width:54px;color:var(--jade);--glass:var(--mint);--rim:var(--mint)}
+.top ul{display:flex;gap:30px}.top li a{color:inherit;text-decoration:none;font-weight:700;padding:10px 0;display:block}
+.top li a:hover{text-decoration:underline;text-decoration-color:var(--mango);text-decoration-thickness:4px;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 20px 4px;border:0;border-radius:99px;background:var(--cobalt);color:#fff;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn:hover{background:#163577}.btn.alt{background:var(--jade)}.btn.alt:hover{background:var(--jade2)}
+.stage{position:relative;max-width:1600px;margin:auto}
+.stage img{width:100%;height:auto}
+h1{position:absolute;z-index:1;inset:0 0 auto;text-align:center;white-space:nowrap;font-size:min(4.9vw,79px);line-height:1;font-weight:800;letter-spacing:-.025em;color:var(--jade);padding-top:1.2vw}
+.sign{position:absolute;left:29.6%;width:55%;top:19.6%;height:12.6%;display:flex;align-items:center;gap:1.5vw;overflow:hidden}
+.sign .when{flex:none;font-weight:700;font-size:clamp(13px,1.25vw,20px);line-height:1.2;border-right:2px solid var(--jade);padding-right:1.5vw}
+.when b{display:flex;align-items:center;gap:7px}.when b::before{content:"";width:.65em;height:.65em;border-radius:50%;background:#b23a1e}
+[data-kind=open] .when b::before{background:#1d8a4b}[data-kind=soon] .when b::before{background:#d08700}
+.sign .where{flex:1;min-width:0;line-height:1.1}
+.sign strong{display:block;font-size:clamp(20px,2.35vw,38px);font-weight:800;color:var(--jade);line-height:1.05;white-space:nowrap}
+.sign .where span{font-size:clamp(13px,1.2vw,19px);white-space:nowrap}
+.sign .left{flex:none;line-height:1.15;font-size:clamp(13px,1.15vw,18px)}.left b{display:block;font-size:1.35em}
+.sign .btn{font-size:clamp(14px,1.2vw,19px);padding-inline:1.3vw}
+.sign.flip>*{animation:paint .55s cubic-bezier(.16,1,.3,1)}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.route{max-width:1344px;margin:0 auto;padding:34px 48px 84px}
+.route header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+h2{font-size:clamp(34px,4vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:var(--jade)}
+.count{font-weight:700}
+.road{position:relative;margin-top:26px;padding-top:66px}
+.road::before{content:"";position:absolute;top:58px;left:0;right:0;border-top:4px dotted var(--jade)}
+.van{position:absolute;top:8px;left:0;width:80px;margin-left:-40px;color:var(--jade);--glass:var(--cream);--rim:var(--mint);transition:transform 1.1s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.road ol{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.road button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;text-align:left;border:0;background:none;padding:12px;border-radius:14px;line-height:1.25;transition:background .2s}
+.road button:hover{background:#d5eab6}.road button[aria-pressed=true]{background:var(--mango)}
+.road button b{display:block;font:800 23px/1.1 "Baloo 2"}.road button span{display:block}
+.road button .p{font-weight:700;margin-top:6px}.road button em{font-style:normal;font-size:16px;color:var(--soft)}
+.road button[aria-pressed=true] em{color:var(--jade2)}
+.trade{background:var(--jade);color:var(--mint)}
+.trade>div{max-width:1344px;margin:auto;padding:96px 48px 104px}
+.trade h2{color:var(--mango);max-width:18ch}
+.trade ul{margin-top:44px}
+.trade li{display:grid;grid-template-columns:minmax(200px,4fr) 7fr;gap:32px;align-items:center;padding:20px 0;border-top:2px dotted #6fa388}
+.trade h3{font-size:clamp(40px,6vw,88px);line-height:.95;font-weight:800;letter-spacing:-.03em}
+.trade p{font-size:21px;max-width:44ch}
+.invite{background:var(--mango)}
+.invite>div{max-width:1344px;margin:auto;padding:92px 48px 100px;display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:start}
+.invite p.lede{font-size:21px;margin-top:20px;max-width:38ch}
+form{display:grid;gap:18px}
+legend,form label.f{font-weight:700;display:block;margin-bottom:6px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types label{position:relative;cursor:pointer}.types input{position:absolute;opacity:0;inset:0}
+.types span{display:block;padding:10px 16px;border-radius:99px;background:#ffdf86;font-weight:700}
+.types span:hover{background:#ffe9ab}.types input:checked+span{background:var(--jade);color:#fff}.types input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
+.in{width:100%;min-height:52px;padding:8px 16px;border:2px solid var(--jade);border-radius:12px;background:#fff8e2}
+.in[aria-invalid=true]{border-color:#a5210d}.err{color:#8a1a08;font-weight:700;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-self:start;min-height:52px;padding-inline:28px;font-size:20px}
+.result{background:var(--jade);color:#fff;padding:22px 24px;border-radius:16px;display:grid;gap:12px;justify-items:start}
+footer{padding:32px 48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media(max-width:1000px) and (min-width:701px){.sign .left{display:none}.road ol{gap:2px}.road button{padding:8px;font-size:15px}}
+@media(max-width:700px){
+ .top{padding:10px 18px 0}.top ul{display:none}.logo{font-size:27px}.logo svg{width:44px}
+ h1{position:static;white-space:normal;padding:18px 18px 16px;font-size:44px;text-align:left}
+ .stage{display:flex;flex-direction:column}.stage picture{order:3}
+ .sign{position:relative;order:2;inset:auto;width:auto;height:auto;margin:0 10px;flex-wrap:wrap;gap:8px 12px;padding:14px 16px;background:var(--cream);border:5px solid var(--jade);border-radius:14px 14px 0 0;border-bottom-width:8px;overflow:visible}
+ .sign .when{border:0;padding:0;font-size:17px;width:100%;display:flex;justify-content:space-between}.sign .where{flex:1 0 100%}.sign strong{font-size:36px;white-space:normal}.sign .where span{font-size:18px;white-space:normal}.sign .left{width:100%;font-size:18px}.left b{display:inline;font-size:1em;margin-left:6px}.sign .btn{font-size:18px;width:100%;min-height:50px}
+ .route{padding:32px 18px 60px}
+ .road{padding:0}.road::before{top:0;bottom:0;left:26px;right:auto;border-top:0;border-left:4px dotted var(--jade)}
+ .van{left:0;margin:0;width:56px;top:0}
+ .road ol{grid-template-columns:1fr;gap:4px;padding-left:66px}.road button{display:grid;grid-template-columns:58px 1fr;column-gap:8px;padding:10px 12px}.road button b{grid-row:span 3}.road button .p{margin:0}
+ .trade>div,.invite>div{padding:64px 18px}.trade li{grid-template-columns:1fr;gap:6px}.invite>div,.two{grid-template-columns:1fr}.invite>div{gap:32px}
+ footer{padding:28px 18px}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#top"><i data-truck></i>booktruck</a>
+<nav aria-label="Main"><ul><li><a href="#week">This week</a></li><li><a href="#books">The books</a></li><li><a href="#invite">Invite the truck</a></li></ul></nav></header>
+<main id="top">
+<section class="stage">
+ <h1>Good books. Coming your way.</h1>
+ <div class="sign" aria-live="polite"><p class="when"><b data-label></b><span data-day></span></p><p class="where"><strong data-place></strong><span data-detail></span></p><p class="left" data-left><span data-verb></span><b class="count" data-count></b></p><a class="btn" data-dir target="_blank" rel="noopener">Get directions</a></div>
+ <picture><source media="(max-width:700px)" srcset="assets/truck-phone.webp" width="800" height="481"><img src="assets/truck.webp" width="1487" height="714" alt="A green book truck with its side open, showing shelves full of books under a yellow awning"></picture>
+</section>
+<section class="route" id="week"><header><h2>This week’s route</h2><p>Tap a day to change the sign on the truck.</p></header>
+ <div class="road"><i class="van" data-truck></i><ol></ol></div></section>
+<section class="trade" id="books"><div><h2>Take one home, or leave one behind.</h2><ul>
+ <li><h3>Buy</h3><p>Browse the shelves for as long as you like and take home the one you can’t put down.</p></li>
+ <li><h3>Borrow</h3><p>Pick a book from the truck, read it, and bring it back when the truck is near you again.</p></li>
+ <li><h3>Swap</h3><p>Bring the books you’ve finished. Trade them for something new to you, or donate them.</p></li></ul></div></section>
+<section class="invite" id="invite"><div><div><h2>Bring the book truck to you.</h2><p class="lede">Tell us where you live, study or work. The more people ask from one place, the easier it is to plan a stop there.</p></div>
+ <form><fieldset><legend>Where should it park?</legend><div class="types"><label><input type="radio" name="type" value="Housing society" checked><span>Housing society</span></label><label><input type="radio" name="type" value="School or college"><span>School or college</span></label><label><input type="radio" name="type" value="Office"><span>Office</span></label><label><input type="radio" name="type" value="Private event"><span>Private event</span></label></div></fieldset>
+ <div><label class="f" for="place">Name of the place</label><input class="in" id="place" name="place" autocomplete="organization"><p class="err" id="place-error"></p></div>
+ <div class="two"><div><label class="f" for="area">Area</label><input class="in" id="area" name="area"><p class="err" id="area-error"></p></div><div><label class="f" for="phone">Your phone</label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel"><p class="err" id="phone-error"></p></div></div>
+ <button class="btn alt">Write my invitation</button>
+ <div class="result" data-result tabindex="-1" hidden><p data-message></p><a class="btn" target="_blank" rel="noopener">Open in WhatsApp</a><small>Demo: nothing is saved or sent to the truck yet.</small></div></form></div></section>
+</main>
+<footer><a class="logo" href="#top">booktruck</a><p>New Delhi, Noida and Gurgaon</p><a class="btn alt" data-share target="_blank" rel="noopener">Share this stop on WhatsApp</a></footer>
+<script>
+/* Shared by all three design demos: sample week, open/closed logic, map geometry, invite form.
+   Every stop and time below is SAMPLE DATA. Replace with the real schedule. Index 0 = Monday. */
+(() => {
+  const STOPS = [
+    { rest: true, place: 'Restocking day', city: 'No stop today', kind: 'The truck is parked while the shelves get refilled' },
+    { place: 'India Gate', city: 'New Delhi', kind: 'Open-air bookshop', from: 11, to: 19, lat: 28.6129, lon: 77.2295 },
+    { place: 'DLF Phase 4', city: 'Gurgaon', kind: 'Society book exhibition', from: 16, to: 20, lat: 28.4640, lon: 77.0850 },
+    { place: 'Lodhi Garden', city: 'New Delhi', kind: 'Open-air bookshop', from: 15, to: 19, lat: 28.5931, lon: 77.2197 },
+    { place: 'Cyber Hub', city: 'Gurgaon', kind: 'After-office pop-up', from: 16, to: 21, lat: 28.4950, lon: 77.0895 },
+    { place: 'Sector 62', city: 'Noida', kind: 'Society book exhibition', from: 10, to: 18, lat: 28.6280, lon: 77.3649 },
+    { place: 'Sector 18', city: 'Noida', kind: 'Weekend book sale', from: 11, to: 19, lat: 28.5700, lon: 77.3260 },
+  ];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DAY = 864e5, HOUR = 36e5, IST = 5.5 * HOUR;
+
+  /* Dates are handled as "Delhi wall clock stored in UTC fields", so visitors abroad see Delhi time. */
+  const preview = new URLSearchParams(location.search).get('state') || 'now';
+  const realNow = () => Date.now() + IST;
+  const midnight = t => Math.floor(t / DAY) * DAY;
+  const dow = t => (new Date(t).getUTCDay() + 6) % 7;
+  let shift = 0;
+  if (preview === 'open' || preview === 'soon') {
+    let day = midnight(realNow());
+    while (STOPS[dow(day)].rest) day += DAY;
+    const s = STOPS[dow(day)];
+    shift = day + (preview === 'open' ? s.from * HOUR + 1.7 * HOUR : s.from * HOUR - 1.4 * HOUR) - realNow();
+  }
+  const now = () => realNow() + shift;
+
+  const clock = h => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const hours = s => s.rest ? 'Closed' : `${clock(s.from)} to ${clock(s.to)}`;
+  const dateOf = i => new Date(midnight(now()) + (i - dow(now())) * DAY);
+  const dateLabel = i => dateOf(i).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function status() {
+    const t = now(), today = dow(t), s = STOPS[today], base = midnight(t);
+    if (!s.rest && t >= base + s.from * HOUR && t < base + s.to * HOUR)
+      return { kind: 'open', today, stop: s, index: today, label: 'Open now', verb: 'Closes in', ms: base + s.to * HOUR - t };
+    if (!s.rest && t < base + s.from * HOUR)
+      return { kind: 'soon', today, stop: s, index: today, label: `Opens at ${clock(s.from)}`, verb: 'Opens in', ms: base + s.from * HOUR - t };
+    for (let n = 1; n < 8; n++) {
+      const i = (today + n) % 7, next = STOPS[i];
+      if (next.rest) continue;
+      const when = n === 1 ? 'tomorrow' : DAYS[i];
+      return { kind: 'closed', today, stop: next, index: i, label: s.rest ? 'No stop today' : 'Closed for today', when, verb: 'Next stop opens in', ms: base + n * DAY + next.from * HOUR - t };
+    }
+  }
+  const count = ms => {
+    const m = Math.max(0, Math.floor(ms / 6e4)), s = Math.max(0, Math.floor(ms / 1e3) % 60);
+    return { h: Math.floor(m / 60), m: m % 60, s, text: `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m ${String(s).padStart(2, '0')}s` };
+  };
+  const directions = s => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+  const share = i => {
+    const s = STOPS[i];
+    return `https://wa.me/?text=${encodeURIComponent(`Booktruck is at ${s.place}, ${s.city} on ${DAYS[i]}, ${dateLabel(i)}, ${hours(s)}. Directions: ${directions(s)}`)}`;
+  };
+
+  /* Map space: 1300 x 920, a straight projection of real coordinates. */
+  const project = (lat, lon) => [(lon - 77.03) * 3513.6, (28.67 - lat) * 4000];
+  const line = pts => {
+    const p = pts.map(([a, b]) => project(a, b));
+    let d = `M${p[0].map(n => n.toFixed(1))}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(n => n.toFixed(1))}`;
+    }
+    return d;
+  };
+
+  function invite(form) {
+    const out = form.querySelector('[data-result]');
+    const fail = (el, msg) => {
+      const e = form.querySelector(`#${el.id}-error`);
+      e.textContent = msg; el.setAttribute('aria-invalid', String(!!msg)); el.setAttribute('aria-describedby', e.id);
+    };
+    form.noValidate = true;
+    form.addEventListener('input', e => { if (e.target.id && form.querySelector(`#${e.target.id}-error`)) fail(e.target, ''); out.hidden = true; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements, bad = [];
+      const need = (el, ok, msg) => { fail(el, ok ? '' : msg); if (!ok) bad.push(el); };
+      need(f.place, f.place.value.trim(), 'Add the name of the society, school or office.');
+      need(f.area, f.area.value.trim(), 'Add the area, such as Sector 50, Noida.');
+      need(f.phone, f.phone.value.replace(/\D/g, '').length >= 10, 'Add a 10-digit phone number so we can reply.');
+      if (bad.length) { out.hidden = true; return bad[0].focus(); }
+      const msg = `Hello! Could Booktruck visit ${f.place.value.trim()} (${f.type.value.toLowerCase()}) in ${f.area.value.trim()}? You can reach me on ${f.phone.value.trim()}.`;
+      out.querySelector('[data-message]').textContent = msg;
+      out.querySelector('a').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      out.hidden = false; out.focus();
+    });
+  }
+
+  /* Demo-only bar for moving between looks and previewing each state. */
+  function bar(current) {
+    const looks = [['bookshop', 'Street-side bookshop'], ['atlas', 'City map'], ['spines', 'Book spines']];
+    const states = [['now', 'Right now'], ['soon', 'Before opening'], ['open', 'While open']];
+    const nav = document.createElement('nav');
+    nav.className = 'demobar'; nav.setAttribute('aria-label', 'Design demo controls');
+    nav.innerHTML = `<p>Design demo with sample stops</p><div>${looks.map(([id, n]) => `<a href="${id}.html?state=${preview}"${id === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>
+      <label>Preview <select>${states.map(([v, n]) => `<option value="${v}"${v === preview ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    nav.querySelector('select').onchange = e => { location.search = `?state=${e.target.value}`; };
+    document.body.prepend(nav);
+  }
+  const tick = fn => { fn(); setInterval(fn, 1000); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.BT = { STOPS, DAYS, status, count, hours, clock, dateLabel, directions, share, project, line, invite, bar, tick, calm };
+})();
+/* Small side-view truck, coloured through currentColor and CSS variables. */
+BT.truck = `<svg viewBox="0 0 92 54" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h50a4 4 0 0 1 4 4v34H3z" fill="currentColor"/><path d="M61 14h15c2 0 3.500 1 4.500 2.700L88 29c.7 1.200 1 2.300 1 3.600V42H61z" fill="currentColor"/><path d="M66 19h9.500l6 10H66z" fill="var(--glass,#fff)"/><path d="M9 12h46v19H9z" fill="var(--glass,#fff)"/><g fill="var(--b1,#edb53e)"><path d="M12 15h4v16h-4zM27 17h4v14h-4zM43 14h4v17h-4z"/></g><g fill="var(--b2,#3153ac)"><path d="M17 18h4v13h-4zM32 15h5v16h-5zM48 18h4v13h-4z"/></g><path d="M7 31h50v3H7z" fill="var(--b1,#edb53e)"/><circle cx="18" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/><circle cx="74" cy="43" r="8" fill="currentColor" stroke="var(--rim,#fff)" stroke-width="2.500"/></svg>`;
+</script>
+<script>
+const $=s=>document.querySelector(s);
+BT.bar('bookshop');document.querySelectorAll('[data-truck]').forEach(e=>e.innerHTML=BT.truck);BT.invite($('form'));
+const list=$('.road ol'),van=$('.van');let sel=BT.status().index;
+list.innerHTML=BT.STOPS.map((s,i)=>`<li><button aria-pressed="false"><b>${BT.DAYS[i].slice(0,3)}</b><span class="p">${s.place}</span><span>${s.city}</span><em>${s.rest?'':BT.hours(s)}</em></button></li>`).join('');
+const btns=[...list.querySelectorAll('button')];
+function park(){const b=btns[sel],phone=innerWidth<=700,r=b.getBoundingClientRect(),p=$('.road').getBoundingClientRect();van.style.transform=phone?`translateY(${r.top-p.top+r.height/2-17}px)`:`translateX(${r.left-p.left+48}px)`}
+function show(i,paint){sel=i;const s=BT.STOPS[i],st=BT.status(),isToday=i===st.today,sign=$('.sign');
+ btns.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ $('[data-label]').textContent=isToday&&st.kind!=='closed'?st.label:i===st.index&&st.kind==='closed'?'Next stop':isToday?st.label:'Coming up';
+ if(i<st.today&&!(st.kind==='closed'&&i===st.index))$('[data-label]').textContent='Been and gone';
+ sign.dataset.kind=isToday?st.kind:'';$('[data-day]').textContent=`${BT.DAYS[i]}${isToday?', today':''}`;
+ $('[data-place]').textContent=s.place;$('[data-detail]').textContent=s.rest?s.kind:`${s.city}, ${BT.hours(s)}`;
+ $('[data-left]').hidden=i!==st.index;$('[data-dir]').hidden=!!s.rest;if(!s.rest){$('[data-dir]').href=BT.directions(s);$('[data-share]').href=BT.share(i)}
+ if(paint){sign.classList.remove('flip');void sign.offsetWidth;sign.classList.add('flip')}park()}
+btns.forEach((b,i)=>b.onclick=()=>show(i,true));
+show(sel);addEventListener('resize',park);document.fonts.ready.then(park);
+BT.tick(()=>{const s=BT.status();$('[data-verb]').textContent=s.verb;$('[data-count]').textContent=BT.count(s.ms).text});
+</script>
+</body></html>

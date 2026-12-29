@@ -1,0 +1,16 @@
+-- Sample stops for local development only. The site labels them "Sample stops".
+DELETE FROM stops WHERE sample = 1;
+INSERT OR IGNORE INTO stops (date, rest, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+0 days'), 1, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+1 days'), 'India Gate', 'New Delhi', 'Open-air bookshop', 660, 1140, 28.6129, 77.2295, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+2 days'), 'DLF Phase 4', 'Gurgaon', 'Society book exhibition', 960, 1200, 28.464, 77.085, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+3 days'), 'Lodhi Garden', 'New Delhi', 'Open-air bookshop', 900, 1140, 28.5931, 77.2197, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+4 days'), 'Cyber Hub', 'Gurgaon', 'After-office pop-up', 960, 1260, 28.495, 77.0895, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+5 days'), 'Sector 62', 'Noida', 'Society book exhibition', 600, 1080, 28.628, 77.3649, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+6 days'), 'Sector 18', 'Noida', 'Weekend book sale', 660, 1140, 28.57, 77.326, 1);
+INSERT OR IGNORE INTO stops (date, rest, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+7 days'), 1, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+8 days'), 'India Gate', 'New Delhi', 'Open-air bookshop', 660, 1140, 28.6129, 77.2295, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+9 days'), 'DLF Phase 4', 'Gurgaon', 'Society book exhibition', 960, 1200, 28.464, 77.085, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+10 days'), 'Lodhi Garden', 'New Delhi', 'Open-air bookshop', 900, 1140, 28.5931, 77.2197, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+11 days'), 'Cyber Hub', 'Gurgaon', 'After-office pop-up', 960, 1260, 28.495, 77.0895, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+12 days'), 'Sector 62', 'Noida', 'Society book exhibition', 600, 1080, 28.628, 77.3649, 1);
+INSERT OR IGNORE INTO stops (date, place, area, kind, from_min, to_min, lat, lon, sample) VALUES (date('now','+330 minutes','-6 days','weekday 1','+13 days'), 'Sector 18', 'Noida', 'Weekend book sale', 660, 1140, 28.57, 77.326, 1);

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update the truck: Booktruck</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2740d6">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site/update.css">
+<script type="module" src="/site/update.ts"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Booktruck</a><a class="view" href="/">See the site</a></header>
+<main>
+<section class="locked" hidden><h1>Open your private link.</h1><p id="locked-why">This page only works from the private link that was sent to you. Open that link again, or paste it here.</p>
+<form id="unlock"><label class="f" for="link">Private link</label><input class="in" id="link" type="password" autocomplete="off" required><button class="btn">Open my page</button></form></section>
+<p class="loading">Loading your week…</p>
+<div class="desk" hidden>
+<section class="edit"><h1>Where will you be?</h1>
+<div class="days" role="group" aria-label="Choose a day"></div>
+<form id="stop" novalidate><h2 id="day"></h2>
+<fieldset><legend class="sr">Is the truck out?</legend><div class="types"><label><input type="radio" name="out" value="yes" checked><span>The truck is out</span></label><label><input type="radio" name="out" value="no"><span>No stop this day</span></label></div></fieldset>
+<div class="out">
+<div class="saved"><p class="f">Places you’ve been</p><div class="spots"></div></div>
+<div><label class="f" for="place">Place</label><input class="in" id="place" name="place" maxlength="40" placeholder="India Gate" autocomplete="off" aria-describedby="place-error"><p class="err" id="place-error"></p></div>
+<div><label class="f" for="area">Area</label><input class="in" id="area" name="area" maxlength="40" placeholder="New Delhi" autocomplete="off" aria-describedby="area-error"><p class="err" id="area-error"></p></div>
+<div class="two"><div><label class="f" for="from">Opens</label><input class="in" id="from" name="from" type="time" step="900" aria-describedby="from-error"><p class="err" id="from-error"></p></div><div><label class="f" for="to">Closes</label><input class="in" id="to" name="to" type="time" step="900" aria-describedby="to-error"><p class="err" id="to-error"></p></div></div>
+<div><label class="f" for="kind">What’s on <span class="opt">(optional)</span></label><input class="in" id="kind" name="kind" maxlength="40" placeholder="Weekend book sale" autocomplete="off"></div>
+<div><label class="f" for="map">Google Maps link <span class="opt">(optional)</span></label><input class="in" id="map" name="map" type="text" inputmode="url" maxlength="1200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a link" aria-describedby="map-error map-hint"><p class="err" id="map-error"></p><p class="hint" id="map-hint">In Google Maps, open the spot, tap Share, then Copy link.</p></div>
+<div class="pin"><p id="pin"></p><button class="btn alt" type="button" id="locate">Use where I am now</button></div>
+</div>
+<p class="err" id="form-error" role="alert"></p>
+<div class="go"><button class="btn" id="publish"></button><button class="plain" type="button" id="clear">Clear this day</button></div>
+</form></section>
+<section class="post" aria-labelledby="post-title"><h2 id="post-title">Story poster</h2><p class="post-note"></p>
+<canvas width="1080" height="1920" role="img"></canvas>
+<div class="acts"><button class="btn" type="button" id="share">Share poster</button><button class="btn alt" type="button" id="save">Save poster</button><button class="btn alt" type="button" id="copy">Copy the message</button></div></section>
+<section class="asks"><h2>Invitations</h2><p class="asks-note"></p><div class="areas"></div></section>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+</main>
+</body></html>
